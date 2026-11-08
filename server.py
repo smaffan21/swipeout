@@ -7,6 +7,8 @@ import os
 import shutil
 import string
 import struct
+import re
+import socket
 import subprocess
 import sys
 import threading
@@ -16,6 +18,7 @@ import zipfile
 from ctypes import wintypes
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
+from urllib.request import urlopen
 
 try:
     import phone
@@ -23,7 +26,10 @@ except ImportError:  # pywin32 missing: PC-only mode
     phone = None
 
 PORT = int(os.environ.get("SWIPEOUT_PORT", "8765"))
-STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+if getattr(sys, "frozen", False):  # PyInstaller: static/ is bundled in _MEIPASS
+    STATIC = os.path.join(sys._MEIPASS, "static")
+else:
+    STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 HOME = os.path.expanduser("~")
 TOP_FILES = 500
 
@@ -36,6 +42,7 @@ mimetypes.add_type("audio/flac", ".flac")
 mimetypes.add_type("audio/mp4", ".m4a")
 mimetypes.add_type("image/webp", ".webp")
 mimetypes.add_type("image/avif", ".avif")
+mimetypes.add_type("font/woff2", ".woff2")
 
 
 # ---------------------------------------------------------------- safety
@@ -563,13 +570,55 @@ class Handler(BaseHTTPRequestHandler):
             pass
 
 
+def _wait_and_exit(code):
+    if getattr(sys, "frozen", False):
+        try:
+            input("Press Enter to close this window.")
+        except EOFError:
+            pass
+    sys.exit(code)
+
+
 def main():
+    try:
+        ctypes.windll.kernel32.SetConsoleTitleW("Swipeout")
+    except (AttributeError, OSError):
+        pass
     if phone:
         phone.clear_preview_cache()
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    # http.server sets SO_REUSEADDR, which on Windows lets a second process
+    # bind the same port - so check for a listener instead of relying on the
+    # bind itself failing.
+    port_taken = False
+    s = socket.socket()
+    try:
+        s.settimeout(1)
+        s.connect(("127.0.0.1", PORT))
+        port_taken = True
+    except OSError:
+        pass
+    finally:
+        s.close()
+    if port_taken:
+        try:
+            body = urlopen(f"http://127.0.0.1:{PORT}/", timeout=3).read().decode("utf-8", "replace")
+            m = re.search(r"<title[^>]*>(.*?)</title>", body, re.I | re.S)
+            if m and "swipeout" in m.group(1).lower():
+                webbrowser.open(f"http://127.0.0.1:{PORT}/")
+                print("Swipeout is already running - opened it in your browser.")
+                sys.exit(0)
+        except Exception:  # noqa: BLE001 - whatever is on the port isn't Swipeout
+            pass
+        print(f"Port {PORT} is in use by another program. Free it or set SWIPEOUT_PORT to a different port.")
+        _wait_and_exit(1)
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    except OSError:
+        print(f"Port {PORT} is in use by another program. Free it or set SWIPEOUT_PORT to a different port.")
+        _wait_and_exit(1)
     server.daemon_threads = True
     url = f"http://127.0.0.1:{PORT}/"
-    print(f"Swipeout running at {url}  (Ctrl+C to stop)")
+    print(f"Swipeout running at {url}  -  close this window (or press Ctrl+C) to stop Swipeout.")
     if "--no-browser" not in sys.argv:
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()
     try:

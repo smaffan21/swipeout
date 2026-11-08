@@ -33,7 +33,13 @@ Windows Explorer shows folder sizes as blank, so the folder eating 40 GB can sit
 | `R` | Rescan |
 | `Esc` | Cancel the scan |
 
-## Quick start
+## Download
+
+[Download Swipeout.exe](https://github.com/smaffan21/swipeout/releases/latest/download/Swipeout.exe) for Windows 10 and 11. There's nothing to install: double-click it and Swipeout opens in your browser. Close the console window to quit.
+
+The exe isn't code-signed yet, so Windows SmartScreen shows "Windows protected your PC" the first time. Click **More info**, then **Run anyway**. If you'd rather not run an unsigned exe, run it from source below; it's the same code.
+
+## Run from source
 
 Requires Windows and Python 3 (tested on 3.13).
 
@@ -58,9 +64,13 @@ Samsung Secure Folder and apps' private data can't be read over USB. Android blo
 
 - The server listens on `127.0.0.1` only, so other machines on your network can't reach it
 - Requests with a foreign `Host` header, and POSTs missing the app's custom header, are rejected, so other web pages can't drive it
-- File names and contents never leave your PC. The only outside request is the page loading its fonts from Google Fonts
+- File names and contents never leave your PC. Swipeout makes no outside requests: fonts are bundled
 - PC deletes use the Recycle Bin (`FOF_ALLOWUNDO`), so you can restore them until the bin is emptied
+
+## Building the exe
+
+`build.bat` regenerates the icon and builds `dist\Swipeout.exe` with PyInstaller (`pip install pyinstaller pillow pywin32 comtypes` first). Attach it to a GitHub release as `Swipeout.exe` so the download link above keeps working.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The bundled fonts, Big Shoulders Display and IBM Plex, are under the SIL Open Font License.
