@@ -68,9 +68,10 @@ The weak point: free open-source cleaners are launching weekly, so "free and ope
 - Ernesto Lopez, "I built 10 apps in 10 months and make $800,000/yr" (22 Jan 2026, 12k likes, 7.4M views): copy the onboarding structure and pricing of competitors making $10k a month or more, hard paywall, marketing through UGC creators ($15 a video plus view bonuses), influencers at $1 CPM, faceless slideshow accounts posting 3 to 5 times a day, and founder-led content.
 - levelsio: repeatedly pushes free open-source software and cancelling SaaS subscriptions; his audience rewards "free, open source, runs locally".
 
-Decision for Swipeout (recommended, owner to confirm):
+Decision (8 November 2026; the owner asked for whatever is best for him):
+- Launch free. The exe is unsigned, so SmartScreen warns on every download, and charging for a file Windows calls unsafe would lose most buyers and the X launch reach that free tools get.
 - The repo stays MIT and free. It is already public, and it is the marketing on X and GitHub.
-- Sell the signed one-click Windows build on the website, one-time, around $9 to $12. Someone with a full C: drive will not install Python; the paid build is the product for them.
+- Phase 4 adds a signed one-click build sold on the website, one-time, around $9 to $12, once the free launch shows demand. Someone with a full C: drive will not install Python; the paid signed build is the product for them.
 - No subscription and no account.
 
 ## Free open-source launch playbook (0xMovez)
@@ -110,6 +111,11 @@ So the browser version is a try-it demo on the landing page (point it at Downloa
 | @ptremblay | Disk Cleaner, $29 one-time |
 
 ## Plan
+
+Status, 8 November 2026:
+- Phase 1: fonts bundled, packaging committed, README download-first. Waiting on the owner to push and publish the v0.1.0 release.
+- Phase 2: site built in `site/` and passing the taste inspector at 1440, 768 and 390px. Not deployed; `swipeout.app`, `getswipeout.com` and `tryswipeout.com` were unregistered on 8 November (RDAP), `swipeout.com` is taken. Analytics not added yet.
+- Phase 3: the browser demo is in the hero ("Try it on a folder of yours"). It is read-only: binning only adds up what would be freed.
 
 ### Phase 1: GitHub ready
 - Bundle the fonts locally so nothing leaves the PC.

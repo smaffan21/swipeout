@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swipeout: see what's filling your Windows PC and swipe it away</title>
+<meta name="description" content="Swipeout weighs every folder on your Windows PC, lists it biggest first and shows each item with a preview. Left sends it to the Recycle Bin, right keeps it. Free and open source.">
+<link rel="canonical" href="https://swipeout.app/">
+<meta property="og:title" content="Swipeout: swipe to clean your Windows PC">
+<meta property="og:description" content="See what's eating your disk, biggest first, and swipe it away with the arrow keys. Free, open source, runs locally.">
+<meta property="og:image" content="https://swipeout.app/media/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" href="/fonts/BigShouldersDisplay-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="wordmark" href="/" aria-label="Swipeout home">SWIPEOUT<span>/</span></a>
+  <nav class="bar-links" aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#compare">Compare</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://github.com/smaffan21/swipeout">GitHub</a>
+  </nav>
+  <a class="btn btn-small" href="https://github.com/smaffan21/swipeout/releases/latest/download/Swipeout.exe" data-cta="download_header">Download</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="slash slash-hero" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <h1>What's eating your disk?</h1>
+    <p class="lead">Swipeout weighs every folder on your Windows PC, lines everything up biggest first and shows it to you one item at a time. Left sends it to the Recycle Bin. Right keeps it.</p>
+    <div class="hero-actions">
+      <a class="btn" href="https://github.com/smaffan21/swipeout/releases/latest/download/Swipeout.exe" data-cta="download_hero">Download for Windows</a>
+      <p class="fine">Free and open source. Windows 10 and 11, one 25 MB file, no installer.</p>
+    </div>
+  </div>
+
+  <div class="hero-deck">
+    <div class="deck-app" data-ui data-impeccable-ignore="hard-offset-shadow" id="deckApp">
+      <div class="deck-top">
+        <div class="deck-where">
+          <span class="deck-path" id="deckPath">C:\Users\you\Downloads</span>
+          <span class="deck-sample" id="deckSample">Sample files. Try it with the arrow keys.</span>
+        </div>
+        <div class="deck-freed"><span>Freed</span> <b id="deckFreed">0 B</b></div>
+      </div>
+      <div class="deck" id="deck" tabindex="0" aria-label="Swipe deck. Left arrow bins, right arrow keeps." aria-live="polite"></div>
+      <div class="deck-keys">
+        <button class="key bin-key" id="deckBin" type="button"><kbd>&larr;</kbd> Bin</button>
+        <button class="key keep-key" id="deckKeep" type="button">Keep <kbd>&rarr;</kbd></button>
+      </div>
+    </div>
+    <div class="try-own" id="tryOwn">
+      <button class="link-btn" id="tryOwnBtn" type="button" data-cta="try_own_folder">Try it on a folder of yours</button>
+      <span class="fine" id="tryOwnNote">Runs in Chrome or Edge on this computer. Nothing is uploaded or deleted.</span>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <h2 class="how-title">Explorer leaves folder sizes blank</h2>
+  <p class="lead how-lead">The folder holding 40 GB can sit three levels down while Explorer shows nothing next to it. Swipeout adds up every folder, sorts the biggest to the top and lets you judge each one with a preview open.</p>
+  <figure class="how-film">
+    <video src="/media/demo.mp4" poster="/media/demo-poster.jpg" width="1280" height="720" muted loop playsinline autoplay preload="metadata" aria-label="Swipeout binning and keeping files with the arrow keys"></video>
+    <figcaption>Recorded in the app on a real folder. The three photos were given big sizes for the demo.</figcaption>
+  </figure>
+  <ol class="how-steps">
+    <li>
+      <img src="/media/shot-start.jpg" width="1440" height="900" alt="Swipeout's start screen with a path box and shortcuts to Downloads, Desktop, Videos and the C: drive" loading="lazy" decoding="async">
+      <b>Pick a place</b> Downloads, Videos, a whole drive or a phone plugged in over USB.
+    </li>
+    <li>
+      <img src="/media/shot-scan.jpg" width="1440" height="900" alt="Swipeout weighing a folder: 41.7 GB counted across 182,344 files" loading="lazy" decoding="async">
+      <b>Watch it weigh</b> The total and file count climb live while every folder is added up.
+    </li>
+    <li>
+      <img src="/media/shot-work.jpg" width="1440" height="900" alt="Swipeout showing a 6.8 GB photo folder with thumbnails, the list sorted biggest first and the Bin and Keep buttons" loading="lazy" decoding="async">
+      <b>Judge one at a time</b> Images, video, audio, PDFs, text and zip contents preview in place.
+    </li>
+  </ol>
+</section>
+
+<section class="board" aria-labelledby="boardTitle">
+  <div class="tile tile-title">
+    <h2 id="boardTitle">Hard to regret</h2>
+  </div>
+  <div class="tile tile-keys tile-red">
+    <div class="tile-ui" data-ui aria-hidden="true"><kbd>&larr;</kbd><kbd>&rarr;</kbd></div>
+    <p class="tile-cap"><b>Two keys do the work</b> A and D work too. Up and down move through the list.</p>
+  </div>
+  <div class="tile tile-undo tile-ink">
+    <div class="tile-ui" data-ui aria-hidden="true"><span class="undo-num">4</span></div>
+    <p class="tile-cap"><b>Four seconds to change your mind</b> Press Z and the bin is cancelled.</p>
+  </div>
+  <div class="tile tile-bin tile-paper">
+    <div class="tile-ui" data-ui aria-hidden="true"><span class="bin-label">Recycle Bin</span><span class="bin-value">21.4 GB</span></div>
+    <p class="tile-cap"><b>Everything goes to the Recycle Bin</b> Restore it from there until you empty the bin.</p>
+  </div>
+  <div class="tile tile-lock tile-paper">
+    <div class="tile-ui" data-ui aria-hidden="true"><span class="lock-path">C:\Windows</span></div>
+    <p class="tile-cap"><b>System folders are locked</b> Windows, Program Files and drive roots can't be binned.</p>
+  </div>
+  <div class="tile tile-phone tile-green">
+    <div class="tile-ui" data-ui aria-hidden="true"><span class="phone-path">Phone\.thumbnails</span><span class="phone-size">3.9 GB</span></div>
+    <p class="tile-cap"><b>Android phones over USB</b> Hidden dot folders included, where thumbnail caches pile up. Phone deletes are permanent.</p>
+  </div>
+  <div class="tile tile-files tile-ink">
+    <div class="tile-ui" data-ui aria-hidden="true">
+      <span class="tab on">In this folder</span><span class="tab">Biggest files inside</span>
+    </div>
+    <p class="tile-cap"><b>Biggest files inside</b> Tab flips from the folder's contents to the largest files anywhere under it.</p>
+  </div>
+</section>
+
+<section class="compare" id="compare">
+  <h2>Swipeout next to the usual tools</h2>
+  <p class="lead">WizTree and WinDirStat are great at drawing your disk. Swipeout is for the next step, when you have to decide what goes.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="us">Swipeout</th><th scope="col">WizTree</th><th scope="col">WinDirStat</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Price</th><td class="us">Free</td><td>Free for personal use</td><td>Free</td></tr>
+        <tr><th scope="row">Open source</th><td class="us">Yes, MIT</td><td>No</td><td>Yes</td></tr>
+        <tr><th scope="row">Folder sizes, biggest first</th><td class="us">Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Preview a file before deleting it</th><td class="us">Yes</td><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Review one item at a time, keep or bin</th><td class="us">Yes</td><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Android phone over USB</th><td class="us">Yes</td><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Treemap of the whole drive</th><td class="us">No</td><td>Yes</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="private">
+  <h2>Nothing leaves your PC</h2>
+  <ul class="private-list">
+    <li>Swipeout is a small local server and a page in your browser. It listens on 127.0.0.1 only, so nothing else on your network can reach it.</li>
+    <li>File names and contents stay on your machine. The app makes no outside requests; even the fonts are bundled.</li>
+    <li>No account, no installer, no telemetry. Delete the exe and it's gone.</li>
+    <li>The code is on GitHub under MIT, so you can read every line or run it from source with Python.</li>
+  </ul>
+</section>
+
+<section class="faq" id="faq">
+  <h2>Questions</h2>
+  <div class="faq-list">
+    <details>
+      <summary>Windows says "Windows protected your PC". Is it safe?</summary>
+      <p>That warning appears for any exe that isn't code-signed yet, and Swipeout isn't signed yet. Click More info, then Run anyway. If you'd rather not, run it from source: the same code is on GitHub.</p>
+    </details>
+    <details>
+      <summary>Does it delete files for good?</summary>
+      <p>Not on your PC. Binned files go to the Windows Recycle Bin and you can restore them until you empty it. Deletes on a phone over USB are permanent, because phones have no Recycle Bin; you get a 4-second undo first.</p>
+    </details>
+    <details>
+      <summary>Why does it open in my browser?</summary>
+      <p>The interface is a web page served from your own PC, which keeps the app one small file. Close the console window to quit.</p>
+    </details>
+    <details>
+      <summary>Which phones work?</summary>
+      <p>Android phones set to File Transfer over USB. Samsung Secure Folder and apps' private data stay hidden, because Android doesn't share them over USB. iPhones aren't supported.</p>
+    </details>
+    <details>
+      <summary>Is there a Mac version?</summary>
+      <p>No. Swipeout is Windows only for now.</p>
+    </details>
+    <details>
+      <summary>What does the browser version on this page do?</summary>
+      <p>It reads a folder you pick, sizes everything in it and lets you swipe through it. It never deletes anything; it adds up what you'd free. The download does the real cleanup.</p>
+    </details>
+  </div>
+</section>
+
+<section class="closer">
+  <h2>Clear the C: drive tonight</h2>
+  <div class="closer-actions">
+    <a class="btn btn-ink" href="https://github.com/smaffan21/swipeout/releases/latest/download/Swipeout.exe" data-cta="download_footer">Download for Windows</a>
+    <p>Double-click Swipeout.exe and it opens in your browser. Nothing to install.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-mark" aria-hidden="true">SWIPEOUT<span>/</span></div>
+  <div class="foot-row">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="https://github.com/smaffan21/swipeout">Source on GitHub</a>
+      <a href="https://github.com/smaffan21/swipeout/releases">Releases</a>
+      <a href="https://github.com/smaffan21/swipeout/blob/main/LICENSE">MIT licence</a>
+      <a href="https://github.com/smaffan21/swipeout/issues">Report a bug</a>
+    </nav>
+    <p class="foot-credit">Sample photos: "Group People Sunset Beach" and an untitled photo, CC0, via rawpixel; "Family Beach Camping, Sue Salisbury Maui Hawaii" by Sue Salisbury, CC BY 3.0, via Wikimedia Commons; "A Family in a Beach Chalet" by Tyne &amp; Wear Archives &amp; Museums, no known copyright restrictions, via Wikimedia Commons.</p>
+  </div>
+</footer>
+
+<script src="/site.js" defer></script>
+</body>
+</html>
