@@ -20,6 +20,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 from urllib.request import urlopen
 
+import licensekey
+
 try:
     import phone
 except ImportError:  # pywin32 missing: PC-only mode
@@ -93,6 +95,60 @@ def caution(path):
     if n.startswith(_norm(os.path.join(HOME, "AppData")) + "\\"):
         return "AppData: apps store settings here. Temp/cache folders are usually safe; others may break an app."
     return None
+
+
+# ---------------------------------------------------------------- free allowance and license
+# Swiping is free. Deleting is free up to FREE_BYTES, then needs a key from
+# swipeout.app. The key is checked offline (licensekey.py), so nothing leaves the PC.
+
+FREE_BYTES = 1024 ** 3
+STATE_FILE = os.environ.get("SWIPEOUT_STATE") or os.path.join(os.environ.get("LOCALAPPDATA") or HOME, "Swipeout", "state.json")
+STATE_LOCK = threading.Lock()
+
+
+def load_state():
+    try:
+        with open(STATE_FILE, encoding="utf-8") as f:
+            st = json.load(f)
+        return st if isinstance(st, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_state(st):
+    os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
+    tmp = STATE_FILE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(st, f)
+    os.replace(tmp, STATE_FILE)
+
+
+def license_info(st=None):
+    st = load_state() if st is None else st
+    payload = licensekey.check(st.get("license", ""))
+    return {
+        "licensed": bool(payload),
+        "email": (payload or {}).get("email", ""),
+        "freed": int(st.get("freed", 0)),
+        "allowance": FREE_BYTES,
+    }
+
+
+def allowed_to_delete(size):
+    info = license_info()
+    return info["licensed"] or info["freed"] + max(0, size) <= FREE_BYTES
+
+
+def count_freed(size):
+    with STATE_LOCK:
+        st = load_state()
+        st["freed"] = int(st.get("freed", 0)) + max(0, int(size))
+        save_state(st)
+        return license_info(st)
+
+
+def paywall_response():
+    return {"error": "Your free 1 GB is used up.", "paywall": True, "license": license_info()}
 
 
 # ---------------------------------------------------------------- windows shell
@@ -394,7 +450,8 @@ class Handler(BaseHTTPRequestHandler):
         q = {k: v[0] for k, v in parse_qs(url.query).items()}
         route = url.path
         if route == "/api/info":
-            return self._json({"drives": drives(), "spots": quick_spots(), "bin": recycle_bin_info(), "home": HOME})
+            return self._json({"drives": drives(), "spots": quick_spots(), "bin": recycle_bin_info(), "home": HOME,
+                               "license": license_info()})
         if route == "/api/phones":
             return self._json({"phones": list_phones(0 if q.get("fresh") else 20.0)})
         if route == "/api/scan/status":
@@ -442,10 +499,25 @@ class Handler(BaseHTTPRequestHandler):
             if JOB["job"]:
                 JOB["job"].cancelled = True
             return self._json({"ok": True})
+        if route == "/api/license":
+            with STATE_LOCK:
+                st = load_state()
+                key = (data.get("key") or "").strip()
+                if key and not licensekey.check(key):
+                    return self._json({"error": "That key isn't valid. Paste the whole line, starting with SWIPEOUT-."}, 400)
+                st["license"] = key
+                save_state(st)
+                return self._json({"ok": True, "license": license_info(st)})
         if route == "/api/trash":
             path = data.get("path", "")
+            try:
+                size = int(data.get("size") or 0)
+            except (TypeError, ValueError):
+                size = 0
+            if not allowed_to_delete(size):
+                return self._json(paywall_response(), 402)
             if phone and phone.is_phone(path):
-                return self._delete_phone(path)
+                return self._delete_phone(path, size)
             reason = protection_reason(path)
             if reason:
                 return self._json({"error": reason}, 400)
@@ -459,7 +531,7 @@ class Handler(BaseHTTPRequestHandler):
                     if attempt == 2 or "Cancelled" in str(ex):
                         return self._json({"error": str(ex)}, 500)
                     time.sleep(0.8)
-            return self._json({"ok": True, "bin": recycle_bin_info(), "drives": drives()})
+            return self._json({"ok": True, "bin": recycle_bin_info(), "drives": drives(), "license": count_freed(size)})
         if route == "/api/reveal":
             path = data.get("path", "")
             if phone and phone.is_phone(path):
@@ -485,7 +557,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"ok": True, "bin": recycle_bin_info(), "drives": drives()})
         return self._json({"error": "not found"}, 404)
 
-    def _delete_phone(self, path):
+    def _delete_phone(self, path, size):
         reason = phone.protection_reason(path)
         if reason:
             return self._json({"error": reason}, 400)
@@ -498,7 +570,8 @@ class Handler(BaseHTTPRequestHandler):
         job = JOB["job"]
         if job and hasattr(job, "forget"):
             job.forget(path)
-        return self._json({"ok": True, "bin": recycle_bin_info(), "drives": drives(), "phones": list_phones(0)})
+        return self._json({"ok": True, "bin": recycle_bin_info(), "drives": drives(), "phones": list_phones(0),
+                           "license": count_freed(size)})
 
     def _static(self, route):
         rel = "index.html" if route in ("/", "") else route.lstrip("/")

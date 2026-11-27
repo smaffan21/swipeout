@@ -148,6 +148,33 @@ main > section { padding-inline: var(--margin); }
 .key:active, .key.hit { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--ink); } /* taste-skill-ignore: app fragment (data-ui) conventions */
 .key:disabled { opacity: .45; cursor: default; transform: none; box-shadow: 5px 5px 0 var(--ink); } /* taste-skill-ignore: app fragment (data-ui) conventions */
 
+/* commit bar under the deck, own folder only */
+.deck-commit { display: flex; align-items: center; justify-content: center; gap: 18px; border-top: 2px solid var(--ink); padding-top: 14px; }
+.deck-commit[hidden] { display: none; }
+.commit-key { background: var(--ink); max-width: none; flex: 0 1 auto; font-size: 16px; }
+.deck-commit .link-btn { font-size: 15px; }
+
+/* paywall: a fragment of the app, same ground and hard shadow */
+.pay {
+  width: min(500px, calc(100vw - 32px)); padding: 26px 28px 20px; border: 2px solid var(--ink); border-radius: 0;
+  background: var(--bone); color: var(--ink); box-shadow: 10px 10px 0 var(--ink); /* taste-skill-ignore: app fragment (data-ui) conventions */
+}
+.pay::backdrop { background: rgba(21, 19, 15, .55); }
+.pay-kicker { font: 600 14px/1.2 var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--red); }
+.pay h2 { font: 900 clamp(38px, 5vw, 50px)/.95 var(--display); text-transform: uppercase; margin: 8px 0 12px; }
+.pay-why { margin: 0 0 14px; }
+.pay-list { margin: 0 0 20px; padding: 0; list-style: none; display: grid; gap: 6px; }
+.pay-list li { padding-left: 18px; position: relative; }
+.pay-list li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; background: var(--green); }
+.pay-buy { width: 100%; }
+.pay-key { margin-top: 20px; border-top: 1.5px solid var(--rule); padding-top: 14px; }
+.pay-key label { display: block; font: 600 14px/1.2 var(--sans); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+.pay-row { display: flex; gap: 12px; }
+.pay-row input { flex: 1; min-width: 0; font: 500 15px/1 ui-monospace, Consolas, monospace; padding: 12px; border: 2px solid var(--ink); border-radius: 0; background: #fff; }
+.pay-row .key { background: var(--ink); flex: none; font-size: 15px; padding: 12px 16px; }
+.pay-err { color: var(--red); min-height: 1.4em; margin: 8px 0 0; font-size: 15px; }
+.pay-close { display: block; margin: 4px auto 0; font-size: 15px; }
+
 /* ---------- how ---------- */
 .how { padding-top: var(--gap-section); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: 48px; }
 .how-title { grid-column: 1 / 8; align-self: end; }
@@ -344,3 +371,12 @@ details p { margin: 0 0 24px; max-width: 62ch; }
   .foot-row { row-gap: 32px; }
   .foot-links, .foot-credit { grid-column: 1 / 13; }
 }
+
+/* ---------- thanks page ---------- */
+.thanks { padding-block: clamp(48px, 9vw, 120px); max-width: 860px; }
+.thanks h1 { font-size: clamp(52px, 7vw, 96px); line-height: .9; }
+.key-box { margin: 32px 0 0; display: grid; gap: 14px; justify-items: start; }
+.key-box[hidden], .thanks-steps[hidden] { display: none; }
+.key-box code { display: block; width: 100%; padding: 16px 18px; background: var(--card); border: 2px solid var(--ink); font: 500 15px/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
+.thanks-steps { margin: 32px 0; padding-left: 1.2em; display: grid; gap: 10px; font-size: 18px; max-width: 60ch; }
+.thanks-steps a, .thanks .fine a { color: inherit; text-decoration-color: var(--red); }

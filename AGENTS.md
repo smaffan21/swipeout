@@ -6,7 +6,9 @@
 - Releases attach the exe as `Swipeout.exe` (no version in the name) so `releases/latest/download/Swipeout.exe` stays valid for the README and the website.
 - The app makes no outside requests. Fonts live in `static/fonts/`; don't add CDN links.
 - Website: `site/`, plain HTML/CSS/JS, deployed as a Cloudflare Worker with static assets (`cd site && npx wrangler deploy`; account smaffan21). Preview with `python -m http.server 8790` inside `site/`. It uses the app's ink, red and green with Big Shoulders Display and IBM Plex Sans Condensed on white; the swipe deck in the hero is an app fragment (`data-ui`) and keeps the app's bone ground and hard shadows.
-- The browser demo in the hero never deletes anything; keep it read-only.
+- Pricing: swiping is free, deleting is free up to 1 GB, then $9.99 once. Keep the two allowances in step: `FREE_BYTES` in `server.py` and `FREE` in `site/site.js`.
+- License keys are Ed25519-signed and checked offline (`licensekey.py`, `site/license.js`, same public key). The site Worker (`site/worker.js`) signs them after a paid Polar checkout. The private key is the Worker secret `LICENSE_PRIVATE_JWK`; it lives in `.secrets/` (gitignored) and is never committed. `node scripts/license-keys.mjs` generates, prints and signs.
+- The browser demo deletes only after the user presses Delete and confirms, and only within the free allowance or with a key. Sample data never deletes anything.
 - Site screenshots: run the app (`python server.py --no-browser`) and `node scripts/site-shots.mjs` (set `SWIPEOUT_URL` if not on 8765). Check visual changes with the taste-skill inspector (`node ~/.agents/skills/design-taste-frontend/scripts/inspect.mjs http://127.0.0.1:8790/ --allow button-fx,lopsided`); the allowed rules cover the app's neobrutalist keys and the cropped board tiles.
 - Sample photos in `site/assets/` are open-licensed; credits are in `site/assets/credits.json` and the site footer.
 - Real numbers only on the site and in posts: no invented downloads, users or testimonials.

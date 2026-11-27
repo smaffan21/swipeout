@@ -18,3 +18,5 @@ artifacts/
 .taste-skill/
 .playwright-mcp/
 .wrangler/
+.secrets/
+.dev.vars

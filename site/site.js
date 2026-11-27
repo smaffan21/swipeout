@@ -18,6 +18,9 @@ const deck = $("deck"), freedEl = $("deckFreed"), binBtn = $("deckBin"), keepBtn
 const pathEl = $("deckPath"), sampleEl = $("deckSample"), tryBtn = $("tryOwnBtn"), tryNote = $("tryOwnNote");
 
 let items = [], index = 0, freed = 0, own = false, urls = [], busy = false;
+let root = null, picks = [];
+const FREE = GB, FREED_KEY = "swipeout.webFreed";
+const commitBar = $("deckCommit"), commitBtn = $("commitBtn");
 
 function fmt(bytes) {
   if (bytes >= GB) return (bytes / GB).toFixed(bytes >= 10 * GB ? 0 : 1) + " GB";
@@ -68,8 +71,10 @@ function card(item, top) {
 function done() {
   const d = el("div", "ddone");
   if (own) {
-    d.append(el("h3", "", freed ? `You'd free ${fmt(freed)}` : "Nothing binned"));
-    d.append(el("p", "", "Nothing was deleted here. Swipeout for Windows does the same thing and sends what you bin to the Recycle Bin."));
+    d.append(el("h3", "", picks.length ? `${fmt(freed)} picked` : "Nothing binned"));
+    d.append(el("p", "", picks.length
+      ? "Nothing is deleted yet. Press Delete below to remove your picks for good, or get the Windows app, which uses the Recycle Bin."
+      : "Swipeout for Windows does the same on whole drives and sends what you bin to the Recycle Bin."));
   } else {
     d.append(el("h3", "", `${fmt(freed)} freed`));
     d.append(el("p", "", "That was sample data. Now do it on your own PC."));
@@ -104,7 +109,10 @@ function decide(dir) {
   const top = deck.querySelector(".dcard.top");
   const btn = dir === "bin" ? binBtn : keepBtn;
   btn.classList.add("hit"); setTimeout(() => btn.classList.remove("hit"), 120);
-  if (dir === "bin") { freed += items[index].size; freedEl.textContent = fmt(freed); }
+  if (dir === "bin") {
+    freed += items[index].size; freedEl.textContent = fmt(freed);
+    if (own) { picks.push(items[index]); showCommit(); }
+  }
   stamp(top, dir).style.opacity = 1;
   top.style.transform = "";
   top.classList.add(dir === "bin" ? "fly-left" : "fly-right");
@@ -133,9 +141,10 @@ function drag(c) {
 
 function start(list, isOwn) {
   urls.forEach(URL.revokeObjectURL); urls = [];
-  items = list; index = 0; freed = 0; own = isOwn;
+  items = list; index = 0; freed = 0; own = isOwn; picks = [];
   freedEl.textContent = "0 B";
-  freedEl.previousElementSibling.textContent = isOwn ? "Would free" : "Freed";
+  freedEl.previousElementSibling.textContent = isOwn ? "Picked" : "Freed";
+  showCommit();
   render();
 }
 
@@ -145,14 +154,14 @@ keepBtn.addEventListener("click", () => decide("keep"));
 let deckVisible = false;
 new IntersectionObserver(([e]) => (deckVisible = e.isIntersecting), { threshold: 0.4 }).observe(deck);
 document.addEventListener("keydown", (e) => {
-  if (!deckVisible || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (!deckVisible || e.altKey || e.ctrlKey || e.metaKey || $("paywall").open) return;
   if (e.target.closest?.("input, textarea, select, summary")) return;
   const k = e.key.toLowerCase();
   if (k === "arrowleft" || k === "a") { e.preventDefault(); decide("bin"); }
   else if (k === "arrowright" || k === "d") { e.preventDefault(); decide("keep"); }
 });
 
-/* ---------- try it on your own folder: read-only, nothing leaves the browser ---------- */
+/* ---------- try it on your own folder: nothing leaves the browser, nothing is deleted until Delete ---------- */
 const extOf = (name) => (name.includes(".") ? name.split(".").pop().slice(0, 4) : "file");
 
 async function weigh(dir, stats, thumbs) {
@@ -182,9 +191,10 @@ async function pickFolder() {
   let handle;
   try { handle = await window.showDirectoryPicker({ mode: "read" }); }
   catch (e) {
-    if (e.name !== "AbortError") tryNote.textContent = "The browser won't open that folder. System and home folders are blocked; pick one inside them, like Downloads.";
+    if (e.name !== "AbortError") tryNote.textContent = "The browser won't open that folder. Chrome blocks Downloads, Desktop and Documents themselves, and all of AppData; pick a folder inside them, or Videos, Pictures or another drive.";
     return;
   }
+  root = handle;
   tryBtn.disabled = true;
   pathEl.textContent = handle.name;
   deck.replaceChildren(el("div", "ddone", ""));
@@ -218,11 +228,76 @@ async function pickFolder() {
     if (it.thumbFiles) { it.thumbs = it.thumbFiles.map((f) => { const u = URL.createObjectURL(f); urls.push(u); return u; }); }
   }
   const keep = urls; urls = [];
-  sampleEl.textContent = `${fmt(stats.root)} in ${stats.files.toLocaleString()} files${stats.stop ? " (stopped at 400,000)" : ""}. Nothing gets deleted here.`;
+  sampleEl.textContent = `${fmt(stats.root)} in ${stats.files.toLocaleString()} files${stats.stop ? " (stopped at 400,000)" : ""}. Nothing is deleted until you press Delete.`;
   start(top, true);
   urls = keep;
-  tryNote.textContent = "Read-only: binning here only adds up what you'd free.";
+  tryNote.textContent = "Bin what you don't need, then press Delete. Deletes from a browser are permanent: there's no Recycle Bin here.";
 }
+
+/* ---------- delete picks: free up to 1 GB, then a key ---------- */
+const webFreed = () => Number(localStorage.getItem(FREED_KEY) || 0);
+const pickedBytes = () => picks.reduce((n, it) => n + it.size, 0);
+
+function showCommit() {
+  commitBar.hidden = !(own && picks.length);
+  commitBtn.textContent = `Delete ${picks.length} ${picks.length === 1 ? "item" : "items"} · ${fmt(pickedBytes())}`;
+}
+
+$("clearPicks").addEventListener("click", () => {
+  picks = []; freed = 0; freedEl.textContent = "0 B"; showCommit();
+  if (index >= items.length) render();
+});
+
+async function licensed() {
+  return !!(await window.swipeoutLicense.check(window.swipeoutLicense.saved()));
+}
+
+async function commit() {
+  if (!picks.length || !root) return;
+  const total = pickedBytes();
+  if (!(await licensed()) && webFreed() + total > FREE) return openPaywall(total);
+  const n = picks.length;
+  if (!confirm(`Permanently delete ${n} ${n === 1 ? "item" : "items"} (${fmt(total)}) from ${root.name}?
+
+Browsers can't use the Recycle Bin, so this can't be undone.`)) return;
+  if ((await root.requestPermission({ mode: "readwrite" })) !== "granted") {
+    tryNote.textContent = "Nothing was deleted: the browser wasn't given permission to change that folder.";
+    return;
+  }
+  commitBtn.disabled = true;
+  let gone = 0, bytes = 0;
+  const failed = [];
+  for (const it of picks) {
+    try { await root.removeEntry(it.name, { recursive: true }); gone++; bytes += it.size; }
+    catch { failed.push(it); }
+  }
+  localStorage.setItem(FREED_KEY, String(webFreed() + bytes));
+  picks = failed; freed = pickedBytes(); freedEl.textContent = fmt(freed);
+  commitBtn.disabled = false;
+  showCommit();
+  tryNote.textContent = `Deleted ${gone} ${gone === 1 ? "item" : "items"}, ${fmt(bytes)} freed.` + (failed.length ? ` ${failed.length} couldn't be deleted (open in another program, or protected).` : "");
+}
+commitBtn.addEventListener("click", commit);
+
+const pay = $("paywall"), payKey = $("payKey"), payErr = $("payErr");
+function openPaywall(total) {
+  const used = webFreed();
+  $("payKicker").textContent = used >= FREE ? "Your free 1 GB is used up" : "Over your free 1 GB";
+  $("payTitle").textContent = `Free ${fmt(total)} for $9.99`;
+  $("payWhy").textContent = `Deleting is free for the first 1 GB, and you've used ${fmt(used)}. Your picks are ${fmt(total)}.`;
+  payErr.textContent = "";
+  pay.showModal();
+}
+$("payClose").addEventListener("click", () => pay.close());
+$("payKeyForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const data = await window.swipeoutLicense.save(payKey.value);
+  if (!data) { payErr.textContent = "That key isn't valid. Paste the whole line, starting with SWIPEOUT-."; return; }
+  payKey.value = "";
+  pay.close();
+  tryNote.textContent = "Unlocked. Deletes are unlimited now.";
+  commit();
+});
 
 if ("showDirectoryPicker" in window) tryBtn.addEventListener("click", pickFolder);
 else {

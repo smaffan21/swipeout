@@ -19,6 +19,13 @@
     </div>
     <button class="ghost" id="emptyBin" title="Space is only freed once the Recycle Bin is emptied">Empty bin</button>
   </div>
+  <div class="plan" id="planBox">
+    <div class="bin-text">
+      <div class="label" id="planLabel">Free deletes</div>
+      <div class="value" id="planValue">—</div>
+    </div>
+    <button class="ghost" id="unlockBtn">Unlock</button>
+  </div>
 </header>
 
 <!-- START -->
@@ -92,6 +99,29 @@
     </div>
   </section>
 </main>
+
+<div class="modal hidden" id="paywall" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+  <div class="sheet">
+    <div class="pw-kicker" id="pwKicker">Your free 1 GB is used up</div>
+    <h2 id="pwTitle">Free the rest for $9.99</h2>
+    <p class="pw-why" id="pwWhy"></p>
+    <ul class="pw-list">
+      <li>One payment, not a subscription</li>
+      <li>Unlimited deletes on this PC and on phones over USB</li>
+      <li>The same key unlocks the browser version on swipeout.app</li>
+    </ul>
+    <a class="solid pw-buy" id="pwBuy" href="https://swipeout.app/buy" target="_blank" rel="noopener">Buy Swipeout · $9.99</a>
+    <form class="pw-key" id="keyForm">
+      <label for="keyInput">Already bought it? Paste your key</label>
+      <div class="pw-row">
+        <input id="keyInput" spellcheck="false" autocomplete="off" placeholder="SWIPEOUT-…">
+        <button type="submit" class="ghost">Unlock</button>
+      </div>
+      <div class="pw-err" id="keyErr"></div>
+    </form>
+    <button class="pw-close" id="pwClose" type="button">Not now <kbd>Esc</kbd></button>
+  </div>
+</div>
 
 <div class="toasts" id="toasts"></div>
 <script src="/app.js"></script>

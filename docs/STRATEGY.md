@@ -142,3 +142,23 @@ Status, 8 November 2026:
 - Launch post with the demo video and real numbers; follow-ups built from real events.
 - Short swipe videos ("40 GB gone in 2 minutes") for X, TikTok and Shorts.
 - Show HN, Reddit (r/Windows11, r/pcmasterrace, r/DataHoarder), Product Hunt, AlternativeTo listing, repo-roundup accounts.
+
+## Decision, 27 November 2026: pay to delete
+
+The owner chose paid users over a free launch ("this is going to scale really fast"). This replaces "Launch free" and the Phase 4 paid build above.
+
+- Weighing and swiping are free. Deleting is free up to 1 GB (the owner tried 200 MB and settled on 1 GB), then $9.99 once, not a subscription. The paywall shows at the moment of deleting, with the size the user is about to free.
+- One key unlocks the Windows app and the browser version. Keys are Ed25519-signed by the site Worker after a paid Polar checkout and checked offline, so the app still makes no outside requests.
+- The browser version on the site now really deletes (permanent, no Recycle Bin), after the user presses Delete and confirms, within the same allowance. It can't open Downloads, Desktop or Documents themselves, or AppData at all (Chromium's blocked-path list), so the Windows app stays the full product.
+- The repo stays MIT. Building from source and editing the allowance is possible; the paying audience is people who download the exe.
+
+Why, from research on 27 November (third-party estimates, not reported figures):
+- Swipe photo cleaners on iPhone (Swipewipe) are estimated at $400k to $2.5M a month; small copies earn almost nothing (SwipePhotos $661 in 28 days). Universal TV remote apps, another free utility with a paywall, are estimated at $100k to $250k a month. The common pattern: free scan, paywall at the payoff.
+- CleanMyMac is about $40 a year or $120 once; TreeSize $25 a year; DiskBuddy sold at $9 once.
+
+Trade-offs accepted:
+- r/software rule 5 (no paywall) and other free-software channels in LAUNCH.md may refuse or limit the post. Lead with the free swiping and the MIT repo.
+- The unsigned exe still triggers SmartScreen. The Microsoft Store listing (LAUNCH.md) remains the way to remove that warning; it should carry the same pay-to-delete model rather than a separate $8.99 price.
+
+Still to do before charging: Polar account and a $9.99 product with success URL `https://swipeout.app/thanks?checkout_id={CHECKOUT_ID}`, Worker secrets `POLAR_ACCESS_TOKEN` and `LICENSE_PRIVATE_JWK`, the `POLAR_CHECKOUT_URL` var, the domain, and a deploy.
+

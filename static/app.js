@@ -42,9 +42,69 @@ async function api(path, body) {
   const opts = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json", "X-Swipeout": "1" }, body: JSON.stringify(body) };
   const res = await fetch(path, opts);
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || res.statusText);
+  if (!res.ok) throw Object.assign(new Error(data.error || res.statusText), { data });
   return data;
 }
+
+/* ---------------- free allowance and paywall ---------------- */
+
+const pendingBytes = () => [...S.pending.values()].reduce((n, p) => n + p.item.size, 0);
+const freeLeft = () => S.lic ? Math.max(0, S.lic.allowance - S.lic.freed - pendingBytes()) : Infinity;
+const paywalled = (it) => S.lic && !S.lic.licensed && it.size > freeLeft();
+
+function renderPlan() {
+  const box = $("#planBox");
+  if (!S.lic) return;
+  box.classList.toggle("paid", S.lic.licensed);
+  box.classList.toggle("low", !S.lic.licensed && freeLeft() < 100 * 1024 ** 2);
+  $("#planLabel").textContent = S.lic.licensed ? "Swipeout" : "Free deletes left";
+  $("#planValue").textContent = S.lic.licensed ? "Unlimited" : fmt(freeLeft());
+}
+
+function showPaywall(it) {
+  const m = $("#paywall");
+  const paid = S.lic && S.lic.licensed;
+  m.classList.toggle("paid", paid);
+  $("#keyErr").textContent = "";
+  if (paid) {
+    $("#pwKicker").textContent = "Unlocked";
+    $("#pwTitle").textContent = "Unlimited deletes";
+    $("#pwWhy").textContent = S.lic.email ? `Key for ${S.lic.email}. Paste a different key to replace it.` : "Paste a different key to replace it.";
+  } else {
+    const used = S.lic ? S.lic.freed + pendingBytes() : 0;
+    $("#pwKicker").textContent = it ? "Over your free 1 GB" : `${fmt(freeLeft())} of free deletes left`;
+    $("#pwTitle").textContent = it ? `Free ${fmt(it.size)} for $9.99` : "Delete without limits for $9.99";
+    $("#pwWhy").innerHTML = it
+      ? `<b>${esc(it.name)}</b> is ${fmt(it.size)}. You've used ${fmt(used)} of your free 1 GB.`
+      : `Swiping is free. Deleting is free for the first 1 GB, and you've used ${fmt(used)}.`;
+  }
+  m.classList.remove("hidden");
+  pauseMedia();
+  setTimeout(() => (paid ? $("#keyInput") : $("#pwBuy")).focus(), 30);
+}
+
+function hidePaywall() {
+  $("#paywall").classList.add("hidden");
+}
+
+$("#keyForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const k = $("#keyInput").value.trim();
+  if (!k) return;
+  try {
+    const res = await api("/api/license", { key: k });
+    S.lic = res.license;
+    renderPlan();
+    hidePaywall();
+    $("#keyInput").value = "";
+    toast("Unlocked. Deletes are unlimited now.");
+  } catch (x) {
+    $("#keyErr").textContent = x.message;
+  }
+});
+$("#pwClose").onclick = hidePaywall;
+$("#unlockBtn").onclick = () => showPaywall(null);
+$("#paywall").addEventListener("click", (e) => { if (e.target.id === "paywall") hidePaywall(); });
 
 function toast(msg, { err = false, ms = 3200, timer = 0 } = {}) {
   const el = document.createElement("div");
@@ -109,6 +169,8 @@ async function loadInfo() {
   S.drives = info.drives;
   renderDrives(info.drives);
   renderBin(info.bin);
+  S.lic = info.license;
+  renderPlan();
   loadPhones();
   $("#pathInput").placeholder = info.home + "\\Downloads";
   $("#spots").innerHTML = info.spots.map((s, i) =>
@@ -405,6 +467,7 @@ function binCurrent() {
     else if (it.pending) toast("Still weighing this folder — give it a moment, or judge something else first");
     return;
   }
+  if (paywalled(it)) return showPaywall(it);
   const k = key(it.path);
   const wasKept = S.kept.delete(k);
   if (wasKept) persistKept();
@@ -416,15 +479,17 @@ function binCurrent() {
   flyOut("left");
   advanceAfter(it, S.sel);
   render();
+  renderPlan();
 }
 
 async function commitBin(k) {
   const p = S.pending.get(k);
   if (!p) return;
   try {
-    const res = await api("/api/trash", { path: p.item.path });
+    const res = await api("/api/trash", { path: p.item.path, size: p.item.size });
     S.pending.delete(k);
     S.freed[isPhonePath(p.item.path) ? "phone" : "pc"] += p.item.size;
+    if (res.license) { S.lic = res.license; renderPlan(); }
     renderBin(res.bin);
     renderDrives(res.drives, res.phones);
     const cur = current();
@@ -436,6 +501,13 @@ async function commitBin(k) {
     renderCrumbs();
   } catch (e) {
     S.pending.delete(k);
+    if (e.data && e.data.paywall) {
+      S.lic = e.data.license;
+      renderPlan();
+      if (p.wasKept) { S.kept.add(k); persistKept(); }
+      if (S.result) render();
+      return showPaywall(p.item);
+    }
     toast(`Couldn't ${isPhonePath(p.item.path) ? "delete" : "bin"} ${esc(p.item.name)}: ${esc(e.message)}`, { err: true, ms: 6000 });
     if (S.result) renderLedger();
     if (!current() && S.result) renderCard();
@@ -497,6 +569,7 @@ function undo() {
   if (idx >= 0) S.sel = idx;
   toast(`Back: ${esc(a.item.name)}`, { ms: 1600 });
   render();
+  renderPlan();
 }
 
 function move(d) {
@@ -531,6 +604,7 @@ function toggleMedia() {
 /* ---------------- wiring ---------------- */
 
 document.addEventListener("keydown", (e) => {
+  if (!$("#paywall").classList.contains("hidden")) { if (e.key === "Escape") hidePaywall(); return; }
   if (e.target.matches("input, textarea")) return;
   if (e.ctrlKey && e.key.toLowerCase() !== "z") return;
   const scanning = !$("#scanning").classList.contains("hidden");

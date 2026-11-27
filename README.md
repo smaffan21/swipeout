@@ -1,6 +1,6 @@
 # Swipeout - Windows Swipe to Clean Your Storage
 
-Swipe Cleaner for iPhone, ported to the Windows PC: free, open source, no subscription, runs locally.
+Swipe Cleaner for iPhone, ported to the Windows PC: open source, no subscription, runs locally. Swiping is free, and so is deleting your first 1 GB; after that it's $9.99 once.
 
 ![Swipeout demo: binning and keeping files with the arrow keys](docs/swipeout-demo.gif)
 
@@ -39,6 +39,12 @@ Windows Explorer shows folder sizes as blank, so the folder eating 40 GB can sit
 
 The exe isn't code-signed yet, so Windows SmartScreen shows "Windows protected your PC" the first time. Click **More info**, then **Run anyway**. If you'd rather not run an unsigned exe, run it from source below; it's the same code.
 
+## Price
+
+Weighing and swiping are free, and so is deleting your first 1 GB. Past that, a key from [swipeout.app](https://swipeout.app/buy) unlocks unlimited deletes for $9.99, once. Click **Unlock** at the top right of the app and paste it. The key is checked on your PC against a public key in `licensekey.py`, so the app still makes no outside requests.
+
+The code stays MIT. If you build it yourself you can change the allowance; buying the key is how you pay for the work.
+
 ## Run from source
 
 Requires Windows and Python 3 (tested on 3.13).
@@ -65,6 +71,7 @@ Samsung Secure Folder and apps' private data can't be read over USB. Android blo
 - The server listens on `127.0.0.1` only, so other machines on your network can't reach it
 - Requests with a foreign `Host` header, and POSTs missing the app's custom header, are rejected, so other web pages can't drive it
 - File names and contents never leave your PC. Swipeout makes no outside requests: fonts are bundled
+- The free-allowance counter and your key are stored in `%LOCALAPPDATA%\Swipeout\state.json`
 - PC deletes use the Recycle Bin (`FOF_ALLOWUNDO`), so you can restore them until the bin is emptied
 
 ## Building the exe

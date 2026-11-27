@@ -1,7 +1,14 @@
 {
   "name": "swipeout",
+  "main": "worker.js",
   "compatibility_date": "2026-11-01",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    // Polar checkout link; its success URL is https://swipeout.app/thanks?checkout_id={CHECKOUT_ID}
+    "POLAR_CHECKOUT_URL": ""
   }
+  // Secrets, set with `npx wrangler secret put <NAME>`: POLAR_ACCESS_TOKEN, LICENSE_PRIVATE_JWK
 }
