@@ -162,3 +162,5 @@ Trade-offs accepted:
 
 Still to do before charging: Polar account and a $9.99 product with success URL `https://swipeout.app/thanks?checkout_id={CHECKOUT_ID}`, Worker secrets `POLAR_ACCESS_TOKEN` and `LICENSE_PRIVATE_JWK`, the `POLAR_CHECKOUT_URL` var, the domain, and a deploy.
 
+Update, 6 December 2026: the free allowance is **1 GB a day per device**, no account, like free web converters (ytmp3-style sites) that cap daily use. It resets at local midnight; the app keeps the count in `%LOCALAPPDATA%\Swipeout\state.json`, the browser in localStorage. The $9.99 key removes the limit. After the first PC delete the app now says binned files still use space and highlights Empty bin, so "freed" matches what the drive shows.
+

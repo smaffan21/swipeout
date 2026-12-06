@@ -98,7 +98,7 @@ def caution(path):
 
 
 # ---------------------------------------------------------------- free allowance and license
-# Swiping is free. Deleting is free up to FREE_BYTES, then needs a key from
+# Swiping is free. Deleting is free up to FREE_BYTES a day on this PC (no account), then needs a key from
 # swipeout.app. The key is checked offline (licensekey.py), so nothing leaves the PC.
 
 FREE_BYTES = 1024 ** 3
@@ -129,7 +129,7 @@ def license_info(st=None):
     return {
         "licensed": bool(payload),
         "email": (payload or {}).get("email", ""),
-        "freed": int(st.get("freed", 0)),
+        "freed": freed_today(st),
         "allowance": FREE_BYTES,
     }
 
@@ -139,16 +139,21 @@ def allowed_to_delete(size):
     return info["licensed"] or info["freed"] + max(0, size) <= FREE_BYTES
 
 
+def freed_today(st):
+    return int(st.get("freed", 0)) if st.get("day") == time.strftime("%Y-%m-%d") else 0
+
+
 def count_freed(size):
     with STATE_LOCK:
         st = load_state()
-        st["freed"] = int(st.get("freed", 0)) + max(0, int(size))
+        st["freed"] = freed_today(st) + max(0, int(size))
+        st["day"] = time.strftime("%Y-%m-%d")
         save_state(st)
         return license_info(st)
 
 
 def paywall_response():
-    return {"error": "Your free 1 GB is used up.", "paywall": True, "license": license_info()}
+    return {"error": "Today's free 1 GB is used up. It resets tomorrow.", "paywall": True, "license": license_info()}
 
 
 # ---------------------------------------------------------------- windows shell

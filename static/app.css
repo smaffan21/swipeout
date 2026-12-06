@@ -322,3 +322,5 @@ kbd {
 }
 .pw-close:hover { color: var(--ink); }
 .modal.paid .pw-buy, .modal.paid .pw-list { display: none; }
+#emptyBin.nudge { background: var(--red); border-color: var(--red); color: #fff; animation: nudge 1.6s ease-in-out 3; }
+@keyframes nudge { 50% { transform: scale(1.06); } }

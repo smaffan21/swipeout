@@ -57,7 +57,7 @@ function renderPlan() {
   if (!S.lic) return;
   box.classList.toggle("paid", S.lic.licensed);
   box.classList.toggle("low", !S.lic.licensed && freeLeft() < 100 * 1024 ** 2);
-  $("#planLabel").textContent = S.lic.licensed ? "Swipeout" : "Free deletes left";
+  $("#planLabel").textContent = S.lic.licensed ? "Swipeout" : "Free today";
   $("#planValue").textContent = S.lic.licensed ? "Unlimited" : fmt(freeLeft());
 }
 
@@ -72,11 +72,11 @@ function showPaywall(it) {
     $("#pwWhy").textContent = S.lic.email ? `Key for ${S.lic.email}. Paste a different key to replace it.` : "Paste a different key to replace it.";
   } else {
     const used = S.lic ? S.lic.freed + pendingBytes() : 0;
-    $("#pwKicker").textContent = it ? "Over your free 1 GB" : `${fmt(freeLeft())} of free deletes left`;
+    $("#pwKicker").textContent = it ? "Over today's free 1 GB" : `${fmt(freeLeft())} of free deletes left today`;
     $("#pwTitle").textContent = it ? `Free ${fmt(it.size)} for $9.99` : "Delete without limits for $9.99";
     $("#pwWhy").innerHTML = it
-      ? `<b>${esc(it.name)}</b> is ${fmt(it.size)}. You've used ${fmt(used)} of your free 1 GB.`
-      : `Swiping is free. Deleting is free for the first 1 GB, and you've used ${fmt(used)}.`;
+      ? `<b>${esc(it.name)}</b> is ${fmt(it.size)}. You've used ${fmt(used)} of today's free 1 GB. It resets tomorrow, or unlock it now.`
+      : `Swiping is free. Deleting is free up to 1 GB a day, and you've used ${fmt(used)} today.`;
   }
   m.classList.remove("hidden");
   pauseMedia();
@@ -309,7 +309,7 @@ function renderLedger() {
   $("#totalSub").textContent = where + weighing + (r.cloud ? ` · +${fmt(r.cloud)} online-only` : "") + (r.errors ? ` · ${r.errors} unreadable` : "");
   $("#btnBin").innerHTML = onPhone() ? "<kbd>&larr;</kbd> Delete" : "<kbd>&larr;</kbd> Bin";
   $("#freed").textContent = fmt(S.freed[onPhone() ? "phone" : "pc"]);
-  $(".freed .label").textContent = onPhone() ? "Freed on phone" : "Freed this session";
+  $(".freed .label").textContent = onPhone() ? "Freed on phone" : "Binned this session";
   document.querySelectorAll(".mode").forEach((b) => b.classList.toggle("on", b.dataset.mode === S.mode));
   const left = list.filter((it) => !isPending(it) && !isKept(it) && (it.size > 0 || it.pending)).length;
   $("#remaining").textContent = `${left} to judge`;
@@ -489,6 +489,13 @@ async function commitBin(k) {
     const res = await api("/api/trash", { path: p.item.path, size: p.item.size });
     S.pending.delete(k);
     S.freed[isPhonePath(p.item.path) ? "phone" : "pc"] += p.item.size;
+    if (!isPhonePath(p.item.path)) {
+      $("#emptyBin").classList.add("nudge");
+      if (!S.binHint) {
+        S.binHint = true;
+        toast("Binned files still take up space until the Recycle Bin is emptied. Click <b>Empty bin</b> at the top when you're done.", { ms: 9000 });
+      }
+    }
     if (res.license) { S.lic = res.license; renderPlan(); }
     renderBin(res.bin);
     renderDrives(res.drives, res.phones);
@@ -673,7 +680,10 @@ $("#homeBtn").onclick = () => {
 $("#emptyBin").onclick = async () => {
   toast("Confirm in the Windows dialog — it may pop up behind this window", { ms: 5000 });
   const res = await api("/api/empty-bin", {}).catch((x) => toast(esc(x.message), { err: true }));
-  if (res && res.bin) { renderBin(res.bin); renderDrives(res.drives); }
+  if (res && res.bin) {
+    renderBin(res.bin); renderDrives(res.drives);
+    if (!res.bin.items) { $("#emptyBin").classList.remove("nudge"); toast("Recycle Bin emptied. The space is free on your drive now."); }
+  }
 };
 document.querySelectorAll("button").forEach((b) => b.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") e.preventDefault(); }));
 

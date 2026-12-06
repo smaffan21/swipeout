@@ -234,8 +234,12 @@ async function pickFolder() {
   tryNote.textContent = "Bin what you don't need, then press Delete. Deletes from a browser are permanent: there's no Recycle Bin here.";
 }
 
-/* ---------- delete picks: free up to 1 GB, then a key ---------- */
-const webFreed = () => Number(localStorage.getItem(FREED_KEY) || 0);
+/* ---------- delete picks: free up to 1 GB a day, then a key ---------- */
+const today = () => new Date().toLocaleDateString("sv"); // YYYY-MM-DD, local time
+const webFreed = () => {
+  const [day, n] = (localStorage.getItem(FREED_KEY) || "").split(" ");
+  return day === today() ? Number(n) || 0 : 0;
+};
 const pickedBytes = () => picks.reduce((n, it) => n + it.size, 0);
 
 function showCommit() {
@@ -271,7 +275,7 @@ Browsers can't use the Recycle Bin, so this can't be undone.`)) return;
     try { await root.removeEntry(it.name, { recursive: true }); gone++; bytes += it.size; }
     catch { failed.push(it); }
   }
-  localStorage.setItem(FREED_KEY, String(webFreed() + bytes));
+  localStorage.setItem(FREED_KEY, `${today()} ${webFreed() + bytes}`);
   picks = failed; freed = pickedBytes(); freedEl.textContent = fmt(freed);
   commitBtn.disabled = false;
   showCommit();
@@ -282,9 +286,9 @@ commitBtn.addEventListener("click", commit);
 const pay = $("paywall"), payKey = $("payKey"), payErr = $("payErr");
 function openPaywall(total) {
   const used = webFreed();
-  $("payKicker").textContent = used >= FREE ? "Your free 1 GB is used up" : "Over your free 1 GB";
+  $("payKicker").textContent = used >= FREE ? "Today's free 1 GB is used up" : "Over today's free 1 GB";
   $("payTitle").textContent = `Free ${fmt(total)} for $9.99`;
-  $("payWhy").textContent = `Deleting is free for the first 1 GB, and you've used ${fmt(used)}. Your picks are ${fmt(total)}.`;
+  $("payWhy").textContent = `Deleting is free up to 1 GB a day, and you've used ${fmt(used)} today. Your picks are ${fmt(total)}. Come back tomorrow, or unlock it now.`;
   payErr.textContent = "";
   pay.showModal();
 }
