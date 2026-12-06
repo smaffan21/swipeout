@@ -79,7 +79,12 @@ function done() {
     d.append(el("h3", "", `${fmt(freed)} freed`));
     d.append(el("p", "", "That was sample data. Now do it on your own PC."));
   }
-  const a = el("a", "btn", "Download for Windows"); a.href = DOWNLOAD; a.dataset.cta = own ? "download_after_own" : "download_after_sample";
+  const canTry = !own && "showDirectoryPicker" in window;
+  if (canTry) {
+    const t = el("button", "btn", "Try it on a folder of yours"); t.type = "button"; t.dataset.cta = "try_after_sample";
+    t.addEventListener("click", pickFolder); d.append(t);
+  }
+  const a = el("a", canTry ? "link-btn" : "btn", "Download for Windows"); a.href = DOWNLOAD; a.dataset.cta = own ? "download_after_own" : "download_after_sample";
   const again = el("button", "link-btn", own ? "Pick another folder" : "Deal again"); again.type = "button";
   again.addEventListener("click", () => (own ? pickFolder() : start(SAMPLE, false)));
   d.append(a, again);
@@ -197,6 +202,8 @@ async function pickFolder() {
   root = handle;
   tryBtn.disabled = true;
   pathEl.textContent = handle.name;
+  $("deckTop").hidden = false;
+  $("deckApp").scrollIntoView({ block: "nearest" });
   deck.replaceChildren(el("div", "ddone", ""));
   deck.firstChild.append(el("h3", "", "Weighing"), el("p", "", "Adding up every file in this folder. Nothing is uploaded."));
   binBtn.disabled = keepBtn.disabled = true;
@@ -305,7 +312,8 @@ $("payKeyForm").addEventListener("submit", async (e) => {
 
 if ("showDirectoryPicker" in window) tryBtn.addEventListener("click", pickFolder);
 else {
-  tryBtn.disabled = true;
+  tryBtn.hidden = true;
+  $("heroDownload").className = "btn";
   tryNote.textContent = "Open this page in Chrome or Edge on a computer to try it on your own files.";
 }
 

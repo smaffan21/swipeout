@@ -26,7 +26,7 @@
     <a href="#faq">FAQ</a>
     <a href="https://github.com/smaffan21/swipeout">GitHub</a>
   </nav>
-  <a class="btn btn-small" href="https://github.com/smaffan21/swipeout/releases/latest/download/Swipeout.exe" data-cta="download_header">Download</a>
+  <a class="btn btn-ink btn-small" href="https://github.com/smaffan21/swipeout/releases/latest/download/Swipeout.exe" data-cta="download_header">Download</a>
 </header>
 
 <main>
@@ -37,14 +37,17 @@
     <h1>What's eating your disk?</h1>
     <p class="lead">Swipeout weighs every folder on your Windows PC, lines everything up biggest first and shows it to you one item at a time. Left sends it to the Recycle Bin. Right keeps it.</p>
     <div class="hero-actions">
-      <a class="btn" href="https://github.com/smaffan21/swipeout/releases/latest/download/Swipeout.exe" data-cta="download_hero">Download for Windows</a>
-      <p class="fine">Swiping is free, and so is deleting 1 GB a day. For no limits, $9.99 once. Windows 10 and 11, one 25 MB file, no installer.</p>
+      <div class="hero-buttons">
+        <button class="btn" id="tryOwnBtn" type="button" data-cta="try_own_folder">Try it on a folder of yours</button>
+        <a class="link-btn" id="heroDownload" href="https://github.com/smaffan21/swipeout/releases/latest/download/Swipeout.exe" data-cta="download_hero">Download for Windows</a>
+      </div>
+      <p class="fine" id="tryOwnNote" aria-live="polite">Runs in Chrome or Edge on this computer. Nothing is uploaded, and nothing is deleted until you press Delete.</p>
     </div>
   </div>
 
   <div class="hero-deck">
     <div class="deck-app" data-ui data-impeccable-ignore="hard-offset-shadow" id="deckApp">
-      <div class="deck-top">
+      <div class="deck-top" id="deckTop" hidden>
         <div class="deck-where">
           <span class="deck-path" id="deckPath">C:\Users\you\Downloads</span>
           <span class="deck-sample" id="deckSample">Sample files. Try it with the arrow keys.</span>
@@ -60,10 +63,6 @@
         <button class="key commit-key" id="commitBtn" type="button">Delete</button>
         <button class="link-btn" id="clearPicks" type="button">Clear picks</button>
       </div>
-    </div>
-    <div class="try-own" id="tryOwn">
-      <button class="link-btn" id="tryOwnBtn" type="button" data-cta="try_own_folder">Try it on a folder of yours</button>
-      <span class="fine" id="tryOwnNote">Runs in Chrome or Edge on this computer. Nothing is uploaded, and nothing is deleted until you press Delete.</span>
     </div>
   </div>
 </section>
@@ -196,8 +195,9 @@
       <a href="https://github.com/smaffan21/swipeout/releases">Releases</a>
       <a href="https://github.com/smaffan21/swipeout/blob/main/LICENSE">MIT licence</a>
       <a href="https://github.com/smaffan21/swipeout/issues">Report a bug</a>
+      <a href="mailto:hello@swipeout.app">hello@swipeout.app</a>
+      <a href="/credits/">Photo credits</a>
     </nav>
-    <p class="foot-credit">Sample photos: "Group People Sunset Beach" and an untitled photo, CC0, via rawpixel; "Family Beach Camping, Sue Salisbury Maui Hawaii" by Sue Salisbury, CC BY 3.0, via Wikimedia Commons; "A Family in a Beach Chalet" by Tyne &amp; Wear Archives &amp; Museums, no known copyright restrictions, via Wikimedia Commons.</p>
   </div>
 </footer>
 

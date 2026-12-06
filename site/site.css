@@ -84,7 +84,9 @@ main > section { padding-inline: var(--margin); }
 .hero h1 { font-size: clamp(64px, 7.6vw, 124px); line-height: .86; }
 .hero-actions { margin-top: 36px; display: grid; gap: 14px; justify-items: start; }
 .hero-deck { grid-column: 7 / 13; position: relative; z-index: 1; display: grid; gap: 18px; }
-.try-own { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+.hero-actions .fine { max-width: 48ch; }
+.btn[hidden], .deck-top[hidden] { display: none; }
 
 /* the live deck: a fragment of the real app */
 .deck-app {
@@ -256,8 +258,7 @@ details p { margin: 0 0 24px; max-width: 62ch; }
 .foot { padding: 56px var(--margin) 40px; overflow: hidden; }
 .foot-mark { font: 900 23.4vw/.8 var(--display); letter-spacing: -.01em; white-space: nowrap; padding-bottom: .12em; }
 .foot-row { margin-top: 48px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
-.foot-links { grid-column: 1 / 6; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; font-size: 18px; align-content: start; }
-.foot-credit { grid-column: 7 / 13; margin: 0; font-size: 15px; color: var(--muted); max-width: 60ch; }
+.foot-links { grid-column: 1 / 7; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; font-size: 18px; align-content: start; }
 
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -312,7 +313,7 @@ details p { margin: 0 0 24px; max-width: 62ch; }
   .tile { padding: 14px; }
   .private { padding-block: 88px; }
   .foot-row { row-gap: 32px; }
-  .foot-links, .foot-credit { grid-column: 1 / 13; }
+  .foot-links { grid-column: 1 / 13; }
 }
 
 /* ---------- thanks page ---------- */
