@@ -1,7 +1,12 @@
 {
   "name": "swipeout",
   "main": "worker.js",
+  "account_id": "895289486c60e06607a138aaca6bcd47",
   "compatibility_date": "2026-11-01",
+  "routes": [
+    { "pattern": "swipeout.app", "custom_domain": true },
+    { "pattern": "www.swipeout.app", "custom_domain": true }
+  ],
   "assets": {
     "directory": ".",
     "binding": "ASSETS"
