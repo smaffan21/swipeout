@@ -380,3 +380,5 @@ details p { margin: 0 0 24px; max-width: 62ch; }
 .key-box code { display: block; width: 100%; padding: 16px 18px; background: var(--card); border: 2px solid var(--ink); font: 500 15px/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
 .thanks-steps { margin: 32px 0; padding-left: 1.2em; display: grid; gap: 10px; font-size: 18px; max-width: 60ch; }
 .thanks-steps a, .thanks .fine a { color: inherit; text-decoration-color: var(--red); }
+.key-box[hidden] { display: none; }
+#recover input { width: 100%; padding: 14px 16px; border: 2px solid var(--ink); font: 500 15px/1.4 ui-monospace, Consolas, monospace; border-radius: 0; }

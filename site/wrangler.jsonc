@@ -13,7 +13,8 @@
   },
   "vars": {
     // Polar checkout link; its success URL is https://swipeout.app/thanks?checkout_id={CHECKOUT_ID}
-    "POLAR_CHECKOUT_URL": ""
+    "POLAR_PRODUCT_ID": "9b23f481-641b-451c-90d4-eb44234793b1",
+    "POLAR_CHECKOUT_URL": "https://buy.polar.sh/polar_cl_XyHqwvXrNfA4jFdjO8oYm4wNHmaNuKgW4JVo93YtqCK"
   }
   // Secrets, set with `npx wrangler secret put <NAME>`: POLAR_ACCESS_TOKEN, LICENSE_PRIVATE_JWK
 }

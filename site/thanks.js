@@ -1,13 +1,16 @@
 // After checkout the payment page sends buyers to /thanks?checkout_id=...;
 // the Worker checks the payment and signs a key for it.
 const $ = (id) => document.getElementById(id);
-const id = new URLSearchParams(location.search).get("checkout_id") || "";
+const params = new URLSearchParams(location.search);
+const id = params.get("checkout_id") || "";
+const orderId = params.get("order_id") || "";
 
 async function fetchKey(tries = 0) {
-  if (!id) return fail("This page needs the link from your checkout. Check your receipt email.");
+  if (!id && !orderId) { $("recover").hidden = false; return fail("Lost your key? Paste the order ID from your Polar receipt email below and you'll get it again."); }
   let res, data;
   try {
-    res = await fetch("/api/license?checkout_id=" + encodeURIComponent(id), { cache: "no-store" });
+    const q = orderId ? "order_id=" + encodeURIComponent(orderId) : "checkout_id=" + encodeURIComponent(id);
+    res = await fetch("/api/license?" + q, { cache: "no-store" });
     data = await res.json();
   } catch {
     return fail("Couldn't reach the server. Reload this page in a minute.");
@@ -36,3 +39,9 @@ $("copyKey").addEventListener("click", async () => {
 });
 
 fetchKey();
+
+$("recover").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = $("orderInput").value.trim();
+  if (v) location.search = "?order_id=" + encodeURIComponent(v);
+});

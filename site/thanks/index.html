@@ -17,6 +17,11 @@
 <section class="thanks">
   <h1 id="thanksTitle">Getting your key</h1>
   <p class="lead" id="thanksLead">Checking your payment. This takes a few seconds.</p>
+  <form class="key-box" id="recover" hidden>
+    <label for="orderInput"><b>Order ID</b></label>
+    <input id="orderInput" spellcheck="false" autocomplete="off" placeholder="e.g. 7c9e6679-7425-40de-944b-e07fc1f90ae7">
+    <button class="btn btn-ink btn-small" type="submit">Get my key</button>
+  </form>
   <div class="key-box" id="keyBox" hidden>
     <code id="keyText"></code>
     <button class="btn btn-ink btn-small" id="copyKey" type="button">Copy key</button>
@@ -26,7 +31,7 @@
     <li><b>In the Windows app:</b> click Unlock at the top right and paste it.</li>
     <li><b>In the browser version:</b> it's already unlocked on this browser. <a href="/">Back to swipeout.app</a></li>
   </ol>
-  <p class="fine" id="thanksHelp">Lost your key or something went wrong? Open an issue on <a href="https://github.com/smaffan21/swipeout/issues">GitHub</a> with your order number from the receipt email, and you'll get it again.</p>
+  <p class="fine" id="thanksHelp">Lost your key? Come back to <a href="/key">swipeout.app/key</a> with the order ID from your Polar receipt email. Anything else, open an issue on <a href="https://github.com/smaffan21/swipeout/issues">GitHub</a>.</p>
 </section>
 </main>
 <script src="/license.js" defer></script>
