@@ -54,6 +54,9 @@
         </div>
         <div class="deck-freed"><span>Freed</span> <b id="deckFreed">0 B</b></div>
       </div>
+      <div class="deck-modes" id="deckModes" role="group" aria-label="What to swipe through" hidden>
+        <button type="button" data-mode="files" aria-pressed="true">Every file</button><button type="button" data-mode="folders" aria-pressed="false">Whole folders</button>
+      </div>
       <div class="deck" id="deck" tabindex="0" aria-label="Swipe deck. Left arrow bins, right arrow keeps." aria-live="polite"></div>
       <div class="deck-keys">
         <button class="key bin-key" id="deckBin" type="button"><kbd>&larr;</kbd> Bin</button>
@@ -172,7 +175,7 @@
     </details>
     <details>
       <summary>What does the browser version on this page do?</summary>
-      <p>It weighs a folder you pick and lets you swipe through it. Nothing is deleted until you press Delete. Browsers can't use the Recycle Bin, so deletes here are permanent. Chrome and Edge won't open Downloads, Desktop or Documents themselves, or AppData at all, so pick a folder inside them, or use the download for the whole C: drive and phones.</p>
+      <p>It weighs a folder you pick, subfolders included, and lets you swipe through every file, biggest first, or through whole folders. Nothing is deleted until you press Delete. Browsers can't use the Recycle Bin, so deletes here are permanent. Chrome and Edge won't open Downloads, Desktop or Documents themselves, or AppData at all, so pick a folder inside them, or use the download for the whole C: drive and phones.</p>
     </details>
   </div>
 </section>

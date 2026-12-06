@@ -17,7 +17,7 @@ const $ = (id) => document.getElementById(id);
 const deck = $("deck"), freedEl = $("deckFreed"), binBtn = $("deckBin"), keepBtn = $("deckKeep");
 const pathEl = $("deckPath"), sampleEl = $("deckSample"), tryBtn = $("tryOwnBtn"), tryNote = $("tryOwnNote");
 
-let items = [], index = 0, freed = 0, own = false, urls = [], busy = false;
+let items = [], index = 0, freed = 0, own = false, busy = false;
 let root = null, picks = [];
 const FREE = GB, FREED_KEY = "swipeout.webFreed";
 const commitBar = $("deckCommit"), commitBtn = $("commitBtn");
@@ -36,8 +36,43 @@ function el(tag, cls, text) {
   return n;
 }
 
+// Own files: read from disk only when their card is near the top.
+function srcOf(item) {
+  return (item.url ||= item.handle.getFile().then((f) => URL.createObjectURL(f)));
+}
+function dropUrl(item) {
+  if (item.url) { item.url.then(URL.revokeObjectURL, () => {}); item.url = null; }
+}
+
+function ownPreview(p, item) {
+  const fallback = () => p.replaceChildren(el("div", "ext", item.ext || "file"));
+  if (item.kind !== "image" && item.kind !== "video") { fallback(); return; }
+  p.append(el("div", "spin"));
+  const m = el(item.kind === "image" ? "img" : "video");
+  if (item.kind === "image") { m.alt = ""; m.draggable = false; }
+  else { m.muted = true; m.autoplay = true; m.loop = true; m.playsInline = true; }
+  m.addEventListener(item.kind === "image" ? "load" : "loadeddata", () => p.querySelector(".spin")?.remove());
+  m.addEventListener("error", fallback);
+  p.append(m);
+  srcOf(item).then((u) => { m.src = u; }, fallback);
+}
+
 function preview(item) {
   const p = el("div", "dpreview");
+  if (item.handle) { ownPreview(p, item); return p; }
+  if (item.thumbHandles?.length) {
+    const t = el("div", "thumbs");
+    for (const h of item.thumbHandles) {
+      const img = el("img"); img.alt = ""; img.draggable = false; t.append(img);
+      h.getFile().then((f) => {
+        const u = URL.createObjectURL(f);
+        img.onload = img.onerror = () => URL.revokeObjectURL(u);
+        img.src = u;
+      }, () => {});
+    }
+    p.append(t);
+    return p;
+  }
   if (item.kind === "image") {
     const img = el("img"); img.src = item.src; img.alt = ""; img.draggable = false; p.append(img);
     if (item.badge) p.append(el("span", "play", item.badge));
@@ -95,10 +130,15 @@ function render() {
   deck.replaceChildren();
   const left = items.length - index;
   binBtn.disabled = keepBtn.disabled = left <= 0;
-  if (left <= 0) { deck.append(done()); return; }
+  if (left <= 0) { if (own && items.length) dropUrl(items[items.length - 1]); deck.append(done()); return; }
   if (left > 1) deck.append(card(items[index + 1], false));
   const top = card(items[index], true);
   deck.append(top);
+  if (own) {
+    if (index > 0) dropUrl(items[index - 1]);
+    const next = items[index + 1];
+    if (next?.kind === "image") srcOf(next).catch(() => {});
+  }
   drag(top);
 }
 
@@ -109,11 +149,12 @@ function stamp(c, dir) {
 }
 
 function decide(dir) {
-  if (busy || index >= items.length) return;
+  if (busy || deleting || index >= items.length) return;
   busy = true;
   const top = deck.querySelector(".dcard.top");
   const btn = dir === "bin" ? binBtn : keepBtn;
   btn.classList.add("hit"); setTimeout(() => btn.classList.remove("hit"), 120);
+  if (dir === "keep" && own) items[index].kept = true;
   if (dir === "bin") {
     freed += items[index].size; freedEl.textContent = fmt(freed);
     if (own) { picks.push(items[index]); showCommit(); }
@@ -145,7 +186,6 @@ function drag(c) {
 }
 
 function start(list, isOwn) {
-  urls.forEach(URL.revokeObjectURL); urls = [];
   items = list; index = 0; freed = 0; own = isOwn; picks = [];
   freedEl.textContent = "0 B";
   freedEl.previousElementSibling.textContent = isOwn ? "Picked" : "Freed";
@@ -168,81 +208,142 @@ document.addEventListener("keydown", (e) => {
 
 /* ---------- try it on your own folder: nothing leaves the browser, nothing is deleted until Delete ---------- */
 const extOf = (name) => (name.includes(".") ? name.split(".").pop().slice(0, 4) : "file");
+const MAX_FILES = 400000;
+let found = { files: [], folders: [] }, mode = "files", scan = null;
 
-async function weigh(dir, stats, thumbs) {
-  let size = 0, files = 0;
-  for await (const entry of dir.values()) {
-    if (stats.stop) break;
-    if (entry.kind === "file") {
-      try {
-        const f = await entry.getFile();
-        size += f.size; files++; stats.files++;
-        if (thumbs && thumbs.length < 3 && IMG.test(entry.name) && f.size < 30 * MB) thumbs.push(f);
-      } catch { /* locked or vanished file */ }
-    } else {
-      try { const sub = await weigh(entry, stats, thumbs); size += sub.size; files += sub.files; } catch { /* no access */ }
-    }
-    stats.bytes = stats.root + size;
-    if (++stats.seen % 400 === 0) {
-      sampleEl.textContent = `Weighing: ${stats.files.toLocaleString()} files, ${fmt(stats.bytes)}`;
-      await new Promise(requestAnimationFrame);
-      if (stats.files > 400000) stats.stop = true;
+const when = (t) => new Date(t).toLocaleDateString(undefined, { month: "short", year: "numeric" });
+const plural = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? "" : "s"}`;
+
+// Walks every subfolder, several folders and many files at a time.
+async function walk(handle, st) {
+  const files = [], folders = [], queue = [{ dir: handle, path: "", top: null }];
+  let active = 0, wake = [];
+  const nudge = () => { wake.forEach((f) => f()); wake = []; };
+
+  async function readFile(h, job) {
+    let f;
+    try { f = await h.getFile(); } catch { st.skipped++; return; }
+    const kind = IMG.test(h.name) ? "image" : VID.test(h.name) ? "video" : "ext";
+    const where = job.path ? `in ${job.path}` : "in this folder";
+    files.push({ name: h.name, path: job.path ? `${job.path}/${h.name}` : h.name, size: f.size, kind, ext: extOf(h.name), handle: h, parent: job.dir, top: job.top,
+      facts: `${extOf(h.name).toUpperCase()} · ${where} · ${when(f.lastModified)}` });
+    st.files++; st.bytes += f.size;
+    if (job.top) {
+      job.top.size += f.size; job.top.count++;
+      if (kind === "image" && job.top.thumbHandles.length < 3 && f.size < 30 * MB) job.top.thumbHandles.push(h);
     }
   }
-  return { size, files };
+
+  async function readDir(job) {
+    st.current = job.path || handle.name;
+    let batch = [];
+    try {
+      for await (const entry of job.dir.values()) {
+        if (st.stop) break;
+        if (entry.kind === "file") {
+          batch.push(readFile(entry, job));
+          if (batch.length >= 64) { await Promise.all(batch); batch = []; }
+          if (st.files >= MAX_FILES) { st.stop = st.capped = true; }
+        } else {
+          let top = job.top;
+          if (!job.path) {
+            top = { name: entry.name, path: entry.name, size: 0, count: 0, kind: "folder", thumbHandles: [], parent: handle };
+            folders.push(top);
+          }
+          queue.push({ dir: entry, path: job.path ? `${job.path}/${entry.name}` : entry.name, top });
+          nudge();
+        }
+      }
+    } catch { st.skipped++; }
+    await Promise.all(batch);
+  }
+
+  async function worker() {
+    for (;;) {
+      if (st.stop) return;
+      const job = queue.pop();
+      if (job) {
+        active++;
+        await readDir(job);
+        active--; nudge();
+      } else if (!active) { nudge(); return; }
+      else await new Promise((r) => wake.push(r));
+    }
+  }
+  await Promise.all(Array.from({ length: 8 }, worker));
+  for (const f of folders) f.facts = `Folder · ${plural(f.count, "file")}`;
+  return { files, folders };
 }
 
+function scanScreen(st) {
+  const box = el("div", "ddone dscan");
+  const bytes = el("h3", "", "0 B"), count = el("p", "", "Opening the folder"), now = el("p", "dscan-now", "");
+  const bar = el("div", "dbar"); bar.setAttribute("aria-hidden", "true");
+  const stop = el("button", "link-btn", "Stop and show what's found"); stop.type = "button"; stop.hidden = true;
+  stop.addEventListener("click", () => { st.stop = true; st.stopped = true; stop.disabled = true; });
+  box.append(el("p", "", "Weighing your files"), bytes, bar, count, now, stop);
+  deck.replaceChildren(box);
+  const t = setInterval(() => {
+    bytes.textContent = fmt(st.bytes);
+    count.textContent = `${plural(st.files, "file")} so far. Nothing is uploaded.`;
+    now.textContent = st.current;
+    // A folder cut short would show the wrong size, so stopping lists files only.
+    if (st.files) stop.hidden = false;
+  }, 120);
+  return () => clearInterval(t);
+}
+
+// An item is out of the deck once it's picked, kept, or overlaps a pick (a file inside a picked folder, or the reverse).
+const inside = (child, parent) => child.path.startsWith(parent.path + "/");
+function deal(next) {
+  mode = next;
+  items.forEach(dropUrl);
+  const picked = new Set(picks), pickedFolders = picks.filter((p) => p.kind === "folder"), touched = new Set(picks.map((p) => p.top).filter(Boolean));
+  items = found[mode].filter((it) => it.size > 0 && !it.kept && !picked.has(it) && !touched.has(it) && !pickedFolders.some((p) => inside(it, p)));
+  index = 0;
+  for (const b of modeBox.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+  render();
+}
+const modeBox = $("deckModes");
+modeBox.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (b && !busy && !scan && b.dataset.mode !== mode) deal(b.dataset.mode);
+});
+
 async function pickFolder() {
+  if (scan || deleting) return;
   let handle;
   try { handle = await window.showDirectoryPicker({ mode: "read" }); }
   catch (e) {
     if (e.name !== "AbortError") tryNote.textContent = "The browser won't open that folder. Chrome blocks Downloads, Desktop and Documents themselves, and all of AppData; pick a folder inside them, or Videos, Pictures or another drive.";
     return;
   }
+  items.forEach(dropUrl);
+  start([], true);
   root = handle;
+  const st = (scan = { files: 0, bytes: 0, skipped: 0, current: handle.name, stop: false });
   tryBtn.disabled = true;
   pathEl.textContent = handle.name;
+  sampleEl.textContent = "Weighing your files";
   $("deckTop").hidden = false;
+  modeBox.hidden = true;
+  const finish = scanScreen(st);
   $("deckApp").scrollIntoView({ block: "nearest" });
-  deck.replaceChildren(el("div", "ddone", ""));
-  deck.firstChild.append(el("h3", "", "Weighing"), el("p", "", "Adding up every file in this folder. Nothing is uploaded."));
-  binBtn.disabled = keepBtn.disabled = true;
-  const stats = { files: 0, seen: 0, bytes: 0, root: 0, stop: false };
-  const list = [];
-  try {
-    for await (const entry of handle.values()) {
-      if (entry.kind === "file") {
-        const f = await entry.getFile().catch(() => null);
-        if (!f) continue;
-        const item = { name: entry.name, size: f.size, facts: `${extOf(entry.name).toUpperCase()} · modified ${new Date(f.lastModified).toLocaleDateString(undefined, { month: "short", year: "numeric" })}` };
-        if (IMG.test(entry.name) && f.size < 60 * MB) { item.kind = "image"; item.file = f; }
-        else if (VID.test(entry.name)) { item.kind = "video"; item.file = f; }
-        else { item.kind = "ext"; item.ext = extOf(entry.name); }
-        list.push(item);
-        stats.root += f.size; stats.files++;
-      } else {
-        const thumbs = [];
-        const { size, files } = await weigh(entry, stats, thumbs).catch(() => ({ size: 0, files: 0 }));
-        list.push({ name: entry.name, size, kind: "folder", thumbFiles: thumbs, facts: `Folder · ${files.toLocaleString()} files` });
-        stats.root += size;
-      }
-    }
-  } finally { tryBtn.disabled = false; }
-  list.sort((a, b) => b.size - a.size);
-  const top = list.slice(0, 60);
-  for (const it of top) {
-    if (it.file) { it.src = URL.createObjectURL(it.file); urls.push(it.src); }
-    if (it.thumbFiles) { it.thumbs = it.thumbFiles.map((f) => { const u = URL.createObjectURL(f); urls.push(u); return u; }); }
-  }
-  const keep = urls; urls = [];
-  sampleEl.textContent = `${fmt(stats.root)} in ${stats.files.toLocaleString()} files${stats.stop ? " (stopped at 400,000)" : ""}. Nothing is deleted until you press Delete.`;
-  start(top, true);
-  urls = keep;
+  try { found = await walk(handle, st); }
+  finally { finish(); scan = null; tryBtn.disabled = false; }
+  found.files.sort((a, b) => b.size - a.size);
+  found.folders.sort((a, b) => b.size - a.size);
+  modeBox.hidden = st.stop || !found.folders.length;
+  sampleEl.textContent = `${fmt(st.bytes)} in ${plural(st.files, "file")}, biggest first`
+    + (st.capped ? ` (stopped at ${MAX_FILES.toLocaleString()})` : st.stopped ? " (stopped early)" : "")
+    + (st.skipped ? `. ${st.skipped.toLocaleString()} couldn't be read` : "");
   tryNote.textContent = "Bin what you don't need, then press Delete. Deletes from a browser are permanent: there's no Recycle Bin here.";
+  deal("files");
 }
 
 /* ---------- delete picks: free up to 1 GB a day, then a key ---------- */
 const today = () => new Date().toLocaleDateString("sv"); // YYYY-MM-DD, local time
+let deleting = false;
 const webFreed = () => {
   const [day, n] = (localStorage.getItem(FREED_KEY) || "").split(" ");
   return day === today() ? Number(n) || 0 : 0;
@@ -255,8 +356,9 @@ function showCommit() {
 }
 
 $("clearPicks").addEventListener("click", () => {
+  if (busy || deleting) return;
   picks = []; freed = 0; freedEl.textContent = "0 B"; showCommit();
-  if (index >= items.length) render();
+  deal(mode);
 });
 
 async function licensed() {
@@ -264,7 +366,7 @@ async function licensed() {
 }
 
 async function commit() {
-  if (!picks.length || !root) return;
+  if (!picks.length || !root || deleting || busy) return;
   const total = pickedBytes();
   if (!(await licensed()) && webFreed() + total > FREE) return openPaywall(total);
   const n = picks.length;
@@ -275,17 +377,27 @@ Browsers can't use the Recycle Bin, so this can't be undone.`)) return;
     tryNote.textContent = "Nothing was deleted: the browser wasn't given permission to change that folder.";
     return;
   }
-  commitBtn.disabled = true;
+  deleting = true;
+  commitBtn.disabled = $("clearPicks").disabled = tryBtn.disabled = binBtn.disabled = keepBtn.disabled = true;
   let gone = 0, bytes = 0;
-  const failed = [];
+  const failed = [], removed = new Set();
   for (const it of picks) {
-    try { await root.removeEntry(it.name, { recursive: true }); gone++; bytes += it.size; }
-    catch { failed.push(it); }
+    commitBtn.textContent = `Deleting ${gone + failed.length + 1} of ${n}`;
+    try {
+      await it.parent.removeEntry(it.name, { recursive: it.kind === "folder" });
+      gone++; bytes += it.size; removed.add(it); dropUrl(it);
+      if (it.top) { it.top.size -= it.size; it.top.count--; it.top.facts = `Folder · ${plural(it.top.count, "file")}`; }
+    } catch { failed.push(it); }
   }
+  const gonePaths = [...removed].filter((it) => it.kind === "folder");
+  found.files = found.files.filter((f) => !removed.has(f) && !gonePaths.some((d) => inside(f, d)));
+  found.folders = found.folders.filter((f) => !removed.has(f)).sort((a, b) => b.size - a.size);
+  deleting = false;
   localStorage.setItem(FREED_KEY, `${today()} ${webFreed() + bytes}`);
   picks = failed; freed = pickedBytes(); freedEl.textContent = fmt(freed);
-  commitBtn.disabled = false;
+  commitBtn.disabled = $("clearPicks").disabled = tryBtn.disabled = false;
   showCommit();
+  deal(mode);
   tryNote.textContent = `Deleted ${gone} ${gone === 1 ? "item" : "items"}, ${fmt(bytes)} freed.` + (failed.length ? ` ${failed.length} couldn't be deleted (open in another program, or protected).` : "");
 }
 commitBtn.addEventListener("click", commit);

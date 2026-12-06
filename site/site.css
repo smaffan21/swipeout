@@ -150,6 +150,20 @@ main > section { padding-inline: var(--margin); }
 .key:active, .key.hit { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--ink); } /* taste-skill-ignore: app fragment (data-ui) conventions */
 .key:disabled { opacity: .45; cursor: default; transform: none; box-shadow: 5px 5px 0 var(--ink); } /* taste-skill-ignore: app fragment (data-ui) conventions */
 
+/* own folder: files/folders switch, scan progress, preview spinner */
+.deck-modes { display: flex; justify-self: start; border: 2px solid var(--ink); }
+.deck-modes[hidden], .dscan .link-btn[hidden] { display: none; }
+.deck-modes button { border: 0; border-radius: 0; background: none; color: var(--ink); cursor: pointer; padding: 8px 14px; font: 600 15px/1 var(--sans); }
+.deck-modes button[aria-pressed="true"] { background: var(--ink); color: var(--bone); }
+.dscan { grid-template-columns: minmax(0, 1fr); }
+.dscan h3 { font-variant-numeric: tabular-nums; }
+.dscan-now { width: 100%; height: 1.5em; color: var(--muted); font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dbar { width: min(320px, 80%); height: 12px; border: 2px solid var(--ink); overflow: hidden; }
+.dbar::before { content: ""; display: block; width: 35%; height: 100%; background: var(--red); animation: dbar 1.2s ease-in-out infinite alternate; }
+@keyframes dbar { to { transform: translateX(186%); } }
+.spin { position: absolute; width: 40px; height: 40px; border: 4px solid var(--muted); border-top-color: var(--bone); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
 /* commit bar under the deck, own folder only */
 .deck-commit { display: flex; align-items: center; justify-content: center; gap: 18px; border-top: 2px solid var(--ink); padding-top: 14px; }
 .deck-commit[hidden] { display: none; }
@@ -270,6 +284,8 @@ details p { margin: 0 0 24px; max-width: 62ch; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .dbar::before, .spin { animation: none !important; }
+  .dbar::before { width: 100%; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 
