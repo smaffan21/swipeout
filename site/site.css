@@ -193,53 +193,19 @@ main > section { padding-inline: var(--margin); }
 .how-steps b { position: relative; display: block; padding-left: 26px; font: 700 26px/1.1 var(--display); text-transform: uppercase; margin-bottom: 6px; }
 .how-steps b::before { left: 2px; top: .05em; }
 
-/* ---------- board of close-ups ---------- */
-.board {
-  margin-top: var(--gap-section);
-  display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 104px; gap: 8px;
-  grid-template-areas:
-    "t t t t t t k k k k k k"
-    "t t t t t t k k k k k k"
-    "u u u b b b k k k k k k"
-    "u u u b b b k k k k k k"
-    "u u u l l l p p p p p p"
-    "u u u l l l p p p p p p"
-    "f f f f f f p p p p p p"
-    "f f f f f f p p p p p p";
-}
-.tile { position: relative; overflow: hidden; padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; }
-.tile-title { grid-area: t; background: var(--paper-2); justify-content: flex-start; }
-.tile-keys { grid-area: k; }
-.tile-undo { grid-area: u; }
-.tile-bin { grid-area: b; }
-.tile-lock { grid-area: l; }
-.tile-phone { grid-area: p; }
-.tile-files { grid-area: f; }
+/* ---------- board: four safety facts in one row ---------- */
+.board { padding-top: var(--gap-section); }
+.tiles { margin-top: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.tile { min-height: 232px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
 .tile-red { background: var(--red); color: #fff; }
 .tile-ink { background: var(--ink); color: #fff; }
 .tile-green { background: var(--green); color: #fff; }
 .tile-paper { background: var(--paper-2); }
-.tile-cap { position: relative; z-index: 1; margin: 0; font-size: 15px; line-height: 1.4; max-width: 34ch; }
-.tile-cap b { display: block; font-size: 20px; font-weight: 600; }
-.tile-ui { position: absolute; font-family: var(--sans); white-space: nowrap; } /* taste-skill-ignore: app fragment (data-ui) conventions */
-.tile-keys .tile-ui { font-size: 132px; top: -18px; right: -40px; display: flex; gap: 22px; }
-.tile-keys kbd {
-  font: 600 1em/1 var(--sans); border: 6px solid #fff; border-bottom-width: 18px; border-radius: 18px;
-  padding: .06em .22em .1em; color: #fff;
-}
-.tile-undo .tile-ui { top: -60px; right: -30px; }
-.undo-num { font: 900 380px/1 var(--display); color: var(--red); }
-.tile-bin .tile-ui { top: 18px; right: -34px; display: grid; justify-items: end; }
-.bin-label { font: 500 15px/1 var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
-.bin-value { font: 900 96px/.9 var(--display); color: var(--red); }
-.tile-lock .tile-ui { top: 26px; left: 70px; font: 600 54px/1 var(--sans); color: var(--muted); }
-.tile-lock .lock-path { text-decoration: line-through; text-decoration-color: var(--ink); text-decoration-thickness: 5px; }
-.tile-phone .tile-ui { top: 34px; left: 20px; display: grid; justify-items: start; gap: 6px; }
-.phone-path { font: 600 46px/1 var(--sans); }
-.phone-size { font: 900 150px/1 var(--display); }
-.tile-files .tile-ui { top: 28px; right: 20px; display: flex; font-size: 30px; border: 3px solid var(--bone); }
-.tile-files .tab { padding: 12px 18px; }
-.tile-files .tab.on { background: var(--bone); color: var(--ink); }
+.tile-ui { font: 900 52px/1 var(--display); white-space: nowrap; }
+.tile-ui kbd { display: inline-block; font: inherit; border: 3px solid currentColor; border-bottom-width: 8px; border-radius: 8px; padding: 0 .35em; }
+.tile-ui s { text-decoration-color: var(--red); text-decoration-thickness: 5px; }
+.tile-cap { margin: 0; font-size: 16px; line-height: 1.4; max-width: 34ch; }
+.tile-cap b { display: block; font-size: 20px; font-weight: 600; margin-bottom: 4px; }
 
 /* ---------- compare ---------- */
 .compare { padding-top: var(--gap-section); }
@@ -313,16 +279,8 @@ details p { margin: 0 0 24px; max-width: 62ch; }
   .hero-deck { max-width: 680px; }
   .slash-hero { width: 46vw; right: -26vw; top: 30%; }
   .how-title, .how-lead { grid-column: 1 / 13; }
-  .board {
-    grid-template-columns: 1fr 1fr; grid-auto-rows: 18vw;
-    grid-template-areas: "t t" "k k" "k k" "u b" "u b" "u l" "u l" "p p" "p p" "p p" "f f" "f f";
-  }
+  .tiles { grid-template-columns: 1fr 1fr; }
   .phone-path { font-size: 34px; }
-  .phone-size { font-size: 110px; }
-  .tile-files .tile-ui { font-size: 22px; }
-  .tile-bin .tile-ui { right: -20px; }
-  .bin-value { font-size: 72px; }
-  .tile-lock .tile-ui { left: 30px; font-size: 44px; }
   .how { row-gap: 32px; }
   .private h2, .private-list, .faq h2, .faq-list { grid-column: 1 / 13; }
   .private { row-gap: 40px; }
@@ -349,24 +307,9 @@ details p { margin: 0 0 24px; max-width: 62ch; }
   table { min-width: 0; font-size: 15px; }
   th, td { padding: 12px 8px; }
   thead th { font-size: 20px; }
-  .board {
-    grid-template-columns: 1fr 1fr; grid-auto-rows: 28vw; gap: 6px;
-    grid-template-areas: "t t" "t t" "k k" "k k" "k k" "u b" "u b" "u l" "u l" "p p" "p p" "p p" "f f" "f f";
-  }
+  .tiles { grid-template-columns: 1fr; }
+  .tile { min-height: 0; }
   .tile { padding: 14px; }
-  .tile-cap { font-size: 15px; }
-  .tile-cap b { font-size: 18px; }
-  .tile-keys .tile-ui { font-size: 96px; right: -30px; }
-  .undo-num { font-size: 260px; }
-  .tile-undo .tile-ui { top: -40px; right: -40px; }
-  .bin-value { font-size: 64px; }
-  .tile-bin .tile-ui { right: -24px; top: 10px; }
-  .tile-bin .tile-cap, .tile-lock .tile-cap { font-size: 15px; }
-  .tile-bin .tile-cap b, .tile-lock .tile-cap b { font-size: 15px; }
-  .tile-lock .tile-ui { font-size: 36px; left: 30px; top: 14px; }
-  .phone-path { font-size: 30px; }
-  .phone-size { font-size: 110px; }
-  .tile-files .tile-ui { font-size: 18px; right: 14px; }
   .private { padding-block: 88px; }
   .foot-row { row-gap: 32px; }
   .foot-links, .foot-credit { grid-column: 1 / 13; }

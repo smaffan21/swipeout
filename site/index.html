@@ -92,34 +92,24 @@
 </section>
 
 <section class="board" aria-labelledby="boardTitle">
-  <div class="tile tile-title">
-    <h2 id="boardTitle">Hard to regret</h2>
-  </div>
-  <div class="tile tile-keys tile-red">
-    <div class="tile-ui" data-ui aria-hidden="true"><kbd>&larr;</kbd><kbd>&rarr;</kbd></div>
-    <p class="tile-cap"><b>Two keys do the work</b> A and D work too. Up and down move through the list.</p>
-  </div>
-  <div class="tile tile-undo tile-ink">
-    <div class="tile-ui" data-ui aria-hidden="true"><span class="undo-num">4</span></div>
-    <p class="tile-cap"><b>Four seconds to change your mind</b> Press Z and the bin is cancelled.</p>
-  </div>
-  <div class="tile tile-bin tile-paper">
-    <div class="tile-ui" data-ui aria-hidden="true"><span class="bin-label">Recycle Bin</span><span class="bin-value">21.4 GB</span></div>
-    <p class="tile-cap"><b>Everything goes to the Recycle Bin</b> Restore it from there until you empty the bin.</p>
-  </div>
-  <div class="tile tile-lock tile-paper">
-    <div class="tile-ui" data-ui aria-hidden="true"><span class="lock-path">C:\Windows</span></div>
-    <p class="tile-cap"><b>System folders are locked</b> Windows, Program Files and drive roots can't be binned.</p>
-  </div>
-  <div class="tile tile-phone tile-green">
-    <div class="tile-ui" data-ui aria-hidden="true"><span class="phone-path">Phone\.thumbnails</span><span class="phone-size">3.9 GB</span></div>
-    <p class="tile-cap"><b>Android phones over USB</b> Hidden dot folders included, where thumbnail caches pile up. Phone deletes are permanent.</p>
-  </div>
-  <div class="tile tile-files tile-ink">
-    <div class="tile-ui" data-ui aria-hidden="true">
-      <span class="tab on">In this folder</span><span class="tab">Biggest files inside</span>
+  <h2 id="boardTitle">Hard to regret</h2>
+  <div class="tiles">
+    <div class="tile tile-red">
+      <div class="tile-ui" data-ui aria-hidden="true"><kbd>Z</kbd></div>
+      <p class="tile-cap"><b>Four seconds to undo</b> Press Z and the file stays where it was.</p>
     </div>
-    <p class="tile-cap"><b>Biggest files inside</b> Tab flips from the folder's contents to the largest files anywhere under it.</p>
+    <div class="tile tile-paper">
+      <div class="tile-ui" data-ui aria-hidden="true">Restore</div>
+      <p class="tile-cap"><b>PC files go to the Recycle Bin</b> Restore them until you empty it. Emptying it is what frees the space.</p>
+    </div>
+    <div class="tile tile-ink">
+      <div class="tile-ui" data-ui aria-hidden="true"><s>C:\Windows</s></div>
+      <p class="tile-cap"><b>System folders are locked</b> Windows, Program Files and drive roots can't be binned.</p>
+    </div>
+    <div class="tile tile-green">
+      <div class="tile-ui" data-ui aria-hidden="true">Android</div>
+      <p class="tile-cap"><b>Cleans phones over USB too</b> Phones have no Recycle Bin, so after the 4-second undo those deletes are permanent.</p>
+    </div>
   </div>
 </section>
 
