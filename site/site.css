@@ -342,3 +342,18 @@ details p { margin: 0 0 24px; max-width: 62ch; }
 .thanks-steps a, .thanks .fine a { color: inherit; text-decoration-color: var(--red); }
 .key-box[hidden] { display: none; }
 #recover input { width: 100%; padding: 14px 16px; border: 2px solid var(--ink); font: 500 15px/1.4 ui-monospace, Consolas, monospace; border-radius: 0; }
+
+/* ---------- search pages (compare, guides) ---------- */
+.seo h2 { font-size: clamp(32px, 4vw, 48px); margin-top: 48px; }
+.seo h1 { font-size: clamp(44px, 6vw, 80px); }
+article.seo { padding-inline: var(--margin); }
+.seo a { color: inherit; text-decoration-color: var(--red); }
+.seo .btn { color: #fff; }
+.seo-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 32px; }
+.seo-cols h2 { margin-top: 0; font-size: 32px; }
+.seo-cols ul, .seo-related { padding-left: 1.2em; display: grid; gap: 8px; font-size: 18px; }
+.seo-steps { padding-left: 1.4em; display: grid; gap: 16px; font-size: 18px; max-width: 62ch; margin-top: 32px; }
+.seo-steps b { display: block; font-size: 20px; }
+.seo-cta { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin-top: 32px; }
+.seo .faq-list { margin-top: 16px; }
+@media (max-width: 680px) { .seo-cols { grid-template-columns: 1fr; } }

@@ -12,6 +12,7 @@
 - Site screenshots: run the app (`python server.py --no-browser`) and `node scripts/site-shots.mjs` (set `SWIPEOUT_URL` if not on 8765). Check visual changes with the taste-skill inspector (`node ~/.agents/skills/design-taste-frontend/scripts/inspect.mjs http://127.0.0.1:8790/ --allow button-fx,lopsided`); the allowed rules cover the app's neobrutalist keys and the cropped board tiles.
 - Social preview: edit `scripts/og.html`, render with `node scripts/og.mjs` to `site/media/social-preview.png`. CC0 photos only there. Rename the file when it changes, because X and others cache by URL.
 - Sample photos in `site/assets/` are open-licensed; credits are in `site/assets/credits.json` and on `/credits/`, linked from the footer (one photo is CC BY, so keep the link).
+- SEO: `python scripts/seo_pages.py` builds the compare and guide pages, `sitemap.xml` and `llms.txt` from data in that script; rerun it after editing pages, then deploy and run `node scripts/indexnow.mjs`. Facts about other tools must be checkable on their sites. `robots.txt`, the homepage JSON-LD and `404.html` are hand-written.
 - Support email: hello@swipeout.app, forwarded with Cloudflare Email Routing.
 - Real numbers only on the site and in posts: no invented downloads, users or testimonials.
 - Commits and PRs carry no AI attribution.

@@ -1,0 +1,22 @@
+# Swipeout
+
+> Swipeout shows what's filling your Windows PC, biggest first, one file at a time with a preview: swipe left to send it to the Recycle Bin, right to keep it.
+
+- Price: Swiping is free, and so is deleting 1 GB a day with no account. $9.99 once removes the limit.
+- Platforms: Windows 10 and 11 app; browser version in Chrome and Edge on swipeout.app
+- Safety: PC deletes go to the Recycle Bin with a 4-second undo; Windows, Program Files and drive roots are locked
+- Privacy: no account; the app makes no outside requests; the browser version uploads nothing
+- Also cleans Android phones over USB, hidden thumbnail folders included
+- Download: https://github.com/smaffan21/swipeout/releases/latest/download/Swipeout.exe
+- Source: https://github.com/smaffan21/swipeout (MIT)
+- Support: hello@swipeout.app
+
+## Pages
+
+- [WizTree alternative that shows each file before you delete it](https://swipeout.app/compare/wiztree-alternative/): WizTree draws your disk fast. Swipeout lines up every file biggest first and lets you preview and swipe each one to the Recycle Bin or keep it.
+- [WinDirStat alternative with previews and swipe-to-delete](https://swipeout.app/compare/windirstat-alternative/): WinDirStat shows a treemap of your drive. Swipeout shows every file biggest first with a preview, and you swipe to bin or keep it.
+- [TreeSize alternative for cleaning up, not just reporting](https://swipeout.app/compare/treesize-alternative/): TreeSize reports folder sizes in depth. Swipeout turns the biggest files into a deck you swipe through: bin or keep, with a preview.
+- [CCleaner alternative where you see every file you remove](https://swipeout.app/compare/ccleaner-alternative/): CCleaner cleans caches and temp files automatically. Swipeout shows your biggest files one at a time so you decide what goes, with a preview and the Recycle Bin.
+- [How to free up disk space on Windows 11](https://swipeout.app/learn/free-up-disk-space-windows-11/): Five steps to get space back on a full C: drive in Windows 11: Storage Sense, the Recycle Bin, Downloads, big files and old phone backups.
+- [How to find large files on Windows 10 and 11](https://swipeout.app/learn/find-large-files-windows/): Find the biggest files on your PC with Explorer's size filter, or see every file biggest first with previews in Swipeout.
+- [How to clean your Android phone's storage from your PC](https://swipeout.app/learn/clean-android-phone-storage-from-pc/): Plug your Android phone into a Windows PC and find what fills it, including the hidden .thumbnails folder, then delete it on a big screen.

@@ -1,0 +1,9 @@
+# AI assistants: a plain fact sheet is at https://swipeout.app/llms.txt
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /api/
+Disallow: /thanks/
+Disallow: /key
+
+Sitemap: https://swipeout.app/sitemap.xml
