@@ -36,8 +36,8 @@ a:hover { text-decoration-color: var(--red); }
 img, video { display: block; max-width: 100%; height: auto; }
 h1, h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
 h2 { font-size: clamp(44px, 5.4vw, 80px); line-height: .92; }
-.lead { font-size: 20px; line-height: 1.5; max-width: 54ch; margin: 24px 0 0; text-wrap: pretty; }
-.fine { font-size: 15px; color: var(--muted); margin: 0; }
+.lead { font-size: 20px; line-height: 1.6; max-width: 54ch; margin: 24px 0 0; text-wrap: pretty; }
+.fine { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 main > section { padding-inline: var(--margin); }
 
@@ -220,7 +220,7 @@ main > section { padding-inline: var(--margin); }
 .tile-ui { font: 900 52px/1 var(--display); white-space: nowrap; }
 .tile-ui kbd { display: inline-block; font: inherit; border: 3px solid currentColor; border-bottom-width: 8px; border-radius: 8px; padding: 0 .35em; }
 .tile-ui s { text-decoration-color: var(--red); text-decoration-thickness: 5px; }
-.tile-cap { margin: 0; font-size: 16px; line-height: 1.4; max-width: 34ch; }
+.tile-cap { margin: 0; font-size: 16px; line-height: 1.55; max-width: 34ch; }
 .tile-cap b { display: block; font-size: 20px; font-weight: 600; margin-bottom: 4px; }
 
 /* ---------- compare ---------- */
@@ -257,7 +257,7 @@ summary::after {
 }
 details[open] summary::after { transform: skewX(-18deg) rotate(90deg); }
 summary:hover { color: var(--red); }
-details p { margin: 0 0 24px; max-width: 62ch; }
+details p { margin: 0 0 24px; max-width: 62ch; line-height: 1.65; }
 
 /* ---------- closer ---------- */
 .closer {
@@ -344,16 +344,52 @@ details p { margin: 0 0 24px; max-width: 62ch; }
 #recover input { width: 100%; padding: 14px 16px; border: 2px solid var(--ink); font: 500 15px/1.4 ui-monospace, Consolas, monospace; border-radius: 0; }
 
 /* ---------- search pages (compare, guides) ---------- */
-.seo h2 { font-size: clamp(32px, 4vw, 48px); margin-top: 48px; }
-.seo h1 { font-size: clamp(44px, 6vw, 80px); }
-article.seo { padding-inline: var(--margin); }
+article.seo { padding-inline: var(--margin); max-width: 920px; }
+.seo h1 { font-size: clamp(44px, 6vw, 80px); line-height: .95; margin-top: 20px; }
+.seo h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1; margin: 64px 0 20px; }
+.seo p, .seo li { line-height: 1.65; }
+.seo .lead { margin-top: 28px; max-width: 62ch; }
 .seo a { color: inherit; text-decoration-color: var(--red); }
 .seo .btn { color: #fff; }
-.seo-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 32px; }
-.seo-cols h2 { margin-top: 0; font-size: 32px; }
-.seo-cols ul, .seo-related { padding-left: 1.2em; display: grid; gap: 8px; font-size: 18px; }
-.seo-steps { padding-left: 1.4em; display: grid; gap: 16px; font-size: 18px; max-width: 62ch; margin-top: 32px; }
-.seo-steps b { display: block; font-size: 20px; }
-.seo-cta { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin-top: 32px; }
-.seo .faq-list { margin-top: 16px; }
-@media (max-width: 680px) { .seo-cols { grid-template-columns: 1fr; } }
+.seo-vs { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+.seo-vs img { width: 64px; height: 64px; border-radius: 14px; }
+.seo-vs span { font: 900 28px/1 var(--display); text-transform: uppercase; color: var(--muted); }
+.seo-answer { margin-top: 32px; background: var(--bone); border-left: 8px solid var(--red); padding: 22px 26px; }
+.seo-answer span { font: 600 14px/1 var(--sans); text-transform: uppercase; letter-spacing: .12em; color: var(--red); }
+.seo-answer p { margin: 10px 0 0; font-size: 22px; line-height: 1.5; font-weight: 500; max-width: 60ch; }
+.seo-table { margin-top: 40px; }
+.seo-table table { min-width: 560px; }
+.seo-table thead th { font-size: 22px; vertical-align: middle; }
+.seo-table thead img { display: inline-block; width: 28px; height: 28px; border-radius: 6px; margin-right: 10px; vertical-align: -6px; }
+.seo-table tbody th { font-weight: 500; }
+.seo-table td.yes, .seo-table td.no { font: 900 26px/1 var(--display); }
+.seo-table td.yes { color: var(--green); }
+.seo-table td.no { color: var(--red); }
+.seo-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+.seo-pick > div { padding: 20px 22px; line-height: 1.6; }
+.pick-us { background: var(--green); color: #fff; }
+.pick-them { background: var(--bone); }
+.seo-pick b { display: block; font: 900 24px/1.1 var(--display); text-transform: uppercase; margin-bottom: 6px; }
+.seo-list, .seo-related { padding-left: 1.2em; display: grid; gap: 12px; font-size: 18px; margin: 0; }
+.seo-list li::marker, .seo-related li::marker { color: var(--red); }
+.seo-steps { list-style: none; counter-reset: step; padding: 0; margin: 40px 0 0; display: grid; gap: 14px; }
+.seo-steps li { counter-increment: step; display: grid; grid-template-columns: 64px 1fr; column-gap: 20px; background: var(--bone); padding: 22px 24px; }
+.seo-steps li::before { content: counter(step); grid-row: span 2; font: 900 56px/1 var(--display); color: var(--red); }
+.seo-steps b { font: 900 26px/1.1 var(--display); text-transform: uppercase; margin-bottom: 6px; }
+.seo-steps span { font-size: 18px; line-height: 1.65; }
+.seo-about { display: flex; gap: 18px; align-items: flex-start; margin-top: 56px; padding-top: 28px; border-top: 2px solid var(--ink); }
+.seo-about img { border-radius: 12px; flex: none; }
+.seo-about p { margin: 0; font-size: 19px; line-height: 1.6; max-width: 62ch; }
+.seo-cta { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin-top: 28px; }
+.seo .faq-list summary { line-height: 1.35; }
+.seo-related { margin-bottom: 96px; }
+@media (max-width: 680px) {
+  .seo-pick { grid-template-columns: 1fr; }
+  .seo-table table { min-width: 0; font-size: 15px; }
+  .seo-table th, .seo-table td { padding: 12px 8px; }
+  .seo-table thead th { font-size: 17px; }
+  .seo-table thead img { width: 22px; height: 22px; margin-right: 6px; }
+  .seo-steps li { grid-template-columns: 44px 1fr; padding: 18px; }
+  .seo-steps li::before { font-size: 40px; }
+  .seo-answer p { font-size: 19px; }
+}

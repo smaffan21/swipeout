@@ -20,7 +20,10 @@ COMMON_FAQ = [
 ]
 
 PAGES = [
-  dict(kind="compare", slug="wiztree-alternative", competitor="WizTree",
+  dict(kind="compare", logo="wiztree", slug="wiztree-alternative",
+    answer="Use WizTree to see your whole drive as a treemap in seconds. Use Swipeout to go through the biggest files one at a time, preview each, and bin or keep it with one key.",
+    rows=[("Whole-drive scan","Y","Y"),("Treemap view","N","Y"),("Preview each file before deleting","Y","N"),("One file at a time, swipe to bin or keep","Y","N"),("Try it in the browser, no install","Y","N"),("Android phones over USB","Y","N"),("Price","Free to 1 GB a day, $9.99 once","Free for personal use")],
+    competitor="WizTree",
     title="WizTree alternative that shows each file before you delete it",
     meta="WizTree Alternative for Windows: Swipeout (2026)",
     desc="WizTree draws your disk fast. Swipeout lines up every file biggest first and lets you preview and swipe each one to the Recycle Bin or keep it.",
@@ -30,7 +33,10 @@ PAGES = [
     choose_us="you want to go through the big files and decide on each one, with a preview, without hunting through a tree",
     choose_them="you only need a picture of the whole drive, as fast as possible",
     faq=[("Is there a free WizTree alternative?", "Swipeout is free to try in your browser and free to use up to 1 GB of deletes a day. WinDirStat is another free option.")]),
-  dict(kind="compare", slug="windirstat-alternative", competitor="WinDirStat",
+  dict(kind="compare", logo="windirstat", slug="windirstat-alternative",
+    answer="WinDirStat shows where space goes with a folder tree and treemap. Swipeout skips the map: it lines up every file biggest first and you decide each one with a preview.",
+    rows=[("Free and open source code","Y","Y"),("Treemap view","N","Y"),("Preview each file before deleting","Y","N"),("One file at a time, swipe to bin or keep","Y","N"),("Try it in the browser, no install","Y","N"),("Android phones over USB","Y","N"),("Price","Free to 1 GB a day, $9.99 once","Free")],
+    competitor="WinDirStat",
     title="WinDirStat alternative with previews and swipe-to-delete",
     meta="WinDirStat Alternative for Windows 11: Swipeout (2026)",
     desc="WinDirStat shows a treemap of your drive. Swipeout shows every file biggest first with a preview, and you swipe to bin or keep it.",
@@ -40,7 +46,10 @@ PAGES = [
     choose_us="you'd rather judge files one by one with a preview than read a treemap",
     choose_them="you want a classic free treemap tool",
     faq=[("Does WinDirStat work on Windows 11?", "Yes, and so does Swipeout. Swipeout runs on Windows 10 and 11.")]),
-  dict(kind="compare", slug="treesize-alternative", competitor="TreeSize",
+  dict(kind="compare", logo="treesize", slug="treesize-alternative",
+    answer="TreeSize is built for detailed reports, and its paid editions for IT teams. Swipeout is for one person clearing their own PC fast: biggest files first, swipe to bin or keep.",
+    rows=[("Folder sizes, biggest first","Y","Y"),("Reports, charts and exports","N","Y"),("One file at a time, swipe to bin or keep","Y","N"),("Try it in the browser, no install","Y","N"),("Price","Free to 1 GB a day, $9.99 once","Free edition, paid editions")],
+    competitor="TreeSize",
     title="TreeSize alternative for cleaning up, not just reporting",
     meta="TreeSize Alternative for Windows: Swipeout (2026)",
     desc="TreeSize reports folder sizes in depth. Swipeout turns the biggest files into a deck you swipe through: bin or keep, with a preview.",
@@ -50,7 +59,10 @@ PAGES = [
     choose_us="you want to clear space on your own PC in minutes",
     choose_them="you need reports, scheduled scans or server shares",
     faq=[]),
-  dict(kind="compare", slug="ccleaner-alternative", competitor="CCleaner",
+  dict(kind="compare", logo="ccleaner", slug="ccleaner-alternative",
+    answer="CCleaner removes junk like caches and temp files automatically. Swipeout finds the big files only you can judge, like old videos and installers, and lets you decide each one.",
+    rows=[("Automatic cache and temp cleaning","N","Y"),("Preview each file before deleting","Y","N"),("Registry tools","N","Y"),("Shows your biggest files, one at a time","Y","N"),("Price","Free to 1 GB a day, $9.99 once","Free version, paid plans")],
+    competitor="CCleaner",
     title="CCleaner alternative where you see every file you remove",
     meta="CCleaner Alternative: Swipeout, See Every File You Delete (2026)",
     desc="CCleaner cleans caches and temp files automatically. Swipeout shows your biggest files one at a time so you decide what goes, with a preview and the Recycle Bin.",
@@ -61,6 +73,7 @@ PAGES = [
     choose_them="you want automatic cache and temp cleaning",
     faq=[("Is Swipeout a registry cleaner?", "No. It only shows files and folders and moves the ones you choose to the Recycle Bin.")]),
   dict(kind="learn", slug="free-up-disk-space-windows-11",
+    answer="Empty the Recycle Bin, run Storage Sense, then remove the biggest files you don't need. Most of the space is usually in a handful of large files.",
     title="How to free up disk space on Windows 11",
     meta="How to Free Up Disk Space on Windows 11 (2026 Guide)",
     desc="Five steps to get space back on a full C: drive in Windows 11: Storage Sense, the Recycle Bin, Downloads, big files and old phone backups.",
@@ -71,6 +84,7 @@ PAGES = [
            ("Find the biggest files anywhere", "Explorer doesn't show folder sizes, so big folders hide. A tool like Swipeout lists every file biggest first with a preview, so you can bin or keep each one."),
            ("Move or remove old phone backups and videos", "Phone backups and screen recordings are often several gigabytes each. Keep them on an external drive or cloud storage instead.")]),
   dict(kind="learn", slug="find-large-files-windows",
+    answer="Search This PC for size:gigantic to find files over 4 GB, or use a tool that weighs every folder and lists the biggest files first.",
     title="How to find large files on Windows 10 and 11",
     meta="How to Find Large Files on Windows 10 and 11 (Fast)",
     desc="Find the biggest files on your PC with Explorer's size filter, or see every file biggest first with previews in Swipeout.",
@@ -79,6 +93,7 @@ PAGES = [
            ("Sort a folder by size", "In Details view, click the Size column. This only sorts files; folders show no size."),
            ("See every file biggest first", "Open swipeout.app, click Try it on a folder of yours and pick a folder. It weighs every subfolder and shows the biggest files first with a preview. For a whole drive, use the Windows app.")]),
   dict(kind="learn", slug="clean-android-phone-storage-from-pc",
+    answer="Connect the phone in File Transfer mode, then look for big videos and the hidden DCIM\\.thumbnails folder. Deletes on a phone are permanent, so check before removing.",
     title="How to clean your Android phone's storage from your PC",
     meta="Clean Android Phone Storage from a Windows PC over USB",
     desc="Plug your Android phone into a Windows PC and find what fills it, including the hidden .thumbnails folder, then delete it on a big screen.",
@@ -101,13 +116,26 @@ def page_html(p):
             {"@type": "ListItem", "position": 3, "name": p["title"], "item": url}]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
     ]}
+    def cell(v):
+        if v == "Y": return '<td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">Yes</span></td>'
+        if v == "N": return '<td class="no"><span aria-hidden="true">✕</span><span class="sr-only">No</span></td>'
+        return f"<td>{esc(v)}</td>"
     if p["kind"] == "learn":
         ld["@graph"].append({"@type": "HowTo", "name": p["title"], "step": [{"@type": "HowToStep", "name": n, "text": t} for n, t in p["steps"]]})
-        body = "<ol class=\"seo-steps\">" + "".join(f"<li><b>{esc(n)}</b> {esc(t)}</li>" for n, t in p["steps"]) + "</ol>"
+        body = "<ol class=\"seo-steps\">" + "".join(f"<li><b>{esc(n)}</b><span>{esc(t)}</span></li>" for n, t in p["steps"]) + "</ol>"
+        head = ""
     else:
-        body = (f"<div class=\"seo-cols\"><div><h2>{esc(p['competitor'])}</h2><ul>" + "".join(f"<li>{esc(x)}</li>" for x in p["them"]) +
-                "</ul></div><div><h2>Swipeout</h2><ul>" + "".join(f"<li>{esc(x)}</li>" for x in p["us"]) + "</ul></div></div>"
-                f"<p class=\"lead\"><b>Choose Swipeout if</b> {esc(p['choose_us'])}. <b>Choose {esc(p['competitor'])} if</b> {esc(p['choose_them'])}.</p>")
+        c = esc(p["competitor"])
+        head = (f'<div class="seo-vs"><img src="/assets/logos/swipeout.png" width="64" height="64" alt="Swipeout logo">'
+                f'<span>vs</span><img src="/assets/logos/{p["logo"]}.png" width="64" height="64" alt="{c} logo"></div>')
+        rows = "".join(f"<tr><th scope=\"row\">{esc(f)}</th>{cell(u)}{cell(t)}</tr>" for f, u, t in p["rows"])
+        body = (f'<div class="table-wrap seo-table"><table><thead><tr><th scope="col"><span class="sr-only">Feature</span></th>'
+                f'<th scope="col" class="us"><img src="/assets/logos/swipeout.png" width="28" height="28" alt="">Swipeout</th>'
+                f'<th scope="col"><img src="/assets/logos/{p["logo"]}.png" width="28" height="28" alt="">{c}</th></tr></thead><tbody>{rows}</tbody></table></div>'
+                f'<div class="seo-pick"><div class="pick-us"><b>Choose Swipeout if</b> {esc(p["choose_us"])}.</div>'
+                f'<div class="pick-them"><b>Choose {c} if</b> {esc(p["choose_them"])}.</div></div>'
+                f'<h2>What {c} does well</h2><ul class="seo-list">' + "".join(f"<li>{esc(x)}</li>" for x in p["them"]) + "</ul>")
+    answer = f'<div class="seo-answer"><span>The short answer</span><p>{esc(p["answer"])}</p></div>'
     related = "".join(f"<li><a href=\"/{q['kind']}/{q['slug']}/\">{esc(q['title'])}</a></li>" for q in PAGES if q is not p)
     faqs = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)
     return f"""<!doctype html>
@@ -136,10 +164,12 @@ def page_html(p):
 </header>
 <main><article class="thanks seo">
   <p class="fine"><a href="/">Swipeout</a> / {crumb}</p>
+  {head}
   <h1>{esc(p['title'])}</h1>
+  {answer}
   <p class="lead">{esc(p['intro'])}</p>
   {body}
-  <p class="lead">{esc(SENTENCE)} {esc(PRICE)}</p>
+  <div class="seo-about"><img src="/assets/logos/swipeout.png" width="56" height="56" alt=""><p>{esc(SENTENCE)} {esc(PRICE)}</p></div>
   <p class="seo-cta"><a class="btn" href="/" data-cta="seo_try_{p['slug']}">Try it in your browser</a> <a class="link-btn" href="{DOWNLOAD}" data-cta="seo_download_{p['slug']}">Download for Windows</a></p>
   <h2>Questions</h2>
   <div class="faq-list">{faqs}</div>
