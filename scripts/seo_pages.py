@@ -170,7 +170,7 @@ def page_html(p):
   <p class="lead">{esc(p['intro'])}</p>
   {body}
   <div class="seo-about"><img src="/assets/logos/swipeout.png" width="56" height="56" alt=""><p>{esc(SENTENCE)} {esc(PRICE)}</p></div>
-  <p class="seo-cta"><a class="btn" href="/" data-cta="seo_try_{p['slug']}">Try it in your browser</a> <a class="link-btn" href="{DOWNLOAD}" data-cta="seo_download_{p['slug']}">Download for Windows</a></p>
+  <p class="seo-cta"><a class="btn" href="/" data-cta="seo_try_{p['slug']}">Try it in your browser</a> <a class="link-btn" href="{DOWNLOAD}" data-cta="seo_download_{p['slug']}"><svg class="win" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0h7.6v7.6H0zM8.4 0H16v7.6H8.4zM0 8.4h7.6V16H0zM8.4 8.4H16V16H8.4z"/></svg>Download for Windows</a></p>
   <h2>Questions</h2>
   <div class="faq-list">{faqs}</div>
   <h2>Related</h2>

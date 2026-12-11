@@ -1,4 +1,5 @@
 const GB = 1024 ** 3, MB = 1024 ** 2;
+const WIN = '<svg class="win" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0h7.6v7.6H0zM8.4 0H16v7.6H8.4zM0 8.4h7.6V16H0zM8.4 8.4H16V16H8.4z"/></svg>';
 const DOWNLOAD = "https://github.com/smaffan21/swipeout/releases/latest/download/Swipeout.exe";
 
 const SAMPLE = [
@@ -119,7 +120,7 @@ function done() {
     const t = el("button", "btn", "Try it on a folder of yours"); t.type = "button"; t.dataset.cta = "try_after_sample";
     t.addEventListener("click", pickFolder); d.append(t);
   }
-  const a = el("a", canTry ? "link-btn" : "btn", "Download for Windows"); a.href = DOWNLOAD; a.dataset.cta = own ? "download_after_own" : "download_after_sample";
+  const a = el("a", canTry ? "link-btn" : "btn"); a.innerHTML = WIN + "Download for Windows"; a.href = DOWNLOAD; a.dataset.cta = own ? "download_after_own" : "download_after_sample";
   const again = el("button", "link-btn", own ? "Pick another folder" : "Deal again"); again.type = "button";
   again.addEventListener("click", () => (own ? pickFolder() : start(SAMPLE, false)));
   d.append(a, again);
@@ -148,7 +149,27 @@ function stamp(c, dir) {
   return s;
 }
 
+const scoreEl = $("score"), scoreVal = $("scoreVal");
+function score(gain) {
+  scoreVal.textContent = fmt(freed);
+  scoreEl.firstElementChild.textContent = own ? "Picked" : "Freed";
+  if (!gain) return;
+  const pop = el("em", "pop", "+" + fmt(gain));
+  scoreEl.append(pop);
+  scoreEl.classList.remove("bump"); void scoreEl.offsetWidth; scoreEl.classList.add("bump");
+  setTimeout(() => pop.remove(), 900);
+}
+
+// Until someone swipes, the top sample card wiggles now and then to invite a swipe.
+let touched = false;
+setInterval(() => {
+  const top = deck.querySelector(".dcard.top");
+  if (touched || own || !top || document.hidden) return;
+  top.classList.remove("nudge"); void top.offsetWidth; top.classList.add("nudge");
+}, 4200);
+
 function decide(dir) {
+  touched = true;
   if (busy || deleting || index >= items.length) return;
   busy = true;
   const top = deck.querySelector(".dcard.top");
@@ -157,6 +178,7 @@ function decide(dir) {
   if (dir === "keep" && own) items[index].kept = true;
   if (dir === "bin") {
     freed += items[index].size; freedEl.textContent = fmt(freed);
+    score(items[index].size);
     if (own) { picks.push(items[index]); showCommit(); }
   }
   stamp(top, dir).style.opacity = 1;
@@ -189,6 +211,7 @@ function start(list, isOwn) {
   items = list; index = 0; freed = 0; own = isOwn; picks = [];
   freedEl.textContent = "0 B";
   freedEl.previousElementSibling.textContent = isOwn ? "Picked" : "Freed";
+  score(0);
   showCommit();
   render();
 }
@@ -357,7 +380,7 @@ function showCommit() {
 
 $("clearPicks").addEventListener("click", () => {
   if (busy || deleting) return;
-  picks = []; freed = 0; freedEl.textContent = "0 B"; showCommit();
+  picks = []; freed = 0; freedEl.textContent = "0 B"; score(0); showCommit();
   deal(mode);
 });
 
@@ -394,7 +417,7 @@ Browsers can't use the Recycle Bin, so this can't be undone.`)) return;
   found.folders = found.folders.filter((f) => !removed.has(f)).sort((a, b) => b.size - a.size);
   deleting = false;
   localStorage.setItem(FREED_KEY, `${today()} ${webFreed() + bytes}`);
-  picks = failed; freed = pickedBytes(); freedEl.textContent = fmt(freed);
+  picks = failed; freed = pickedBytes(); freedEl.textContent = fmt(freed); score(0);
   commitBtn.disabled = $("clearPicks").disabled = tryBtn.disabled = false;
   showCommit();
   deal(mode);

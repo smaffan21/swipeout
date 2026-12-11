@@ -393,3 +393,51 @@ article.seo { padding-inline: var(--margin); max-width: 920px; }
   .seo-steps li::before { font-size: 40px; }
   .seo-answer p { font-size: 19px; }
 }
+
+/* ---------- game board hero ---------- */
+.hero-dark {
+  background-color: var(--ink); color: #fff;
+  background-image: radial-gradient(rgba(255,255,255,.09) 1.2px, transparent 1.4px); background-size: 22px 22px;
+}
+.hero-dark h1 em { font-style: normal; color: #4fb267; }
+.hero-dark .lead { color: #e9e3d8; }
+.hero-dark .fine { color: #a59d90; }
+.hero-dark .link-btn { color: #fff; }
+.hero-dark .link-btn:hover { color: #ff8f84; }
+.hero-dark .deck-app { box-shadow: 10px 10px 0 var(--green); } /* taste-skill-ignore: app fragment (data-ui) conventions */
+.hero-dark .hero-deck { padding-top: 34px; }
+
+/* windows logo on download buttons */
+.win { width: .95em; height: .95em; fill: currentColor; flex: none; margin-right: .5em; vertical-align: -.1em; }
+.btn .win { margin-right: 0; }
+
+/* freed score, like a game counter */
+.score {
+  position: absolute; top: 0; right: -6px; z-index: 3; transform: rotate(3deg);
+  display: flex; align-items: baseline; gap: 10px; padding: 8px 16px 6px;
+  background: var(--bone); color: var(--ink); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--red); /* taste-skill-ignore: app fragment (data-ui) conventions */
+}
+.score span { font: 900 18px/1 var(--display); text-transform: uppercase; letter-spacing: .04em; }
+.score b { font: 900 34px/1 var(--display); font-variant-numeric: tabular-nums; }
+.score .pop { position: absolute; right: 12px; top: -4px; font: 900 26px/1 var(--display); font-style: normal; color: #4fb267; pointer-events: none; animation: pop .9s var(--ease) forwards; }
+@keyframes pop { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-46px); } }
+.score.bump { animation: bump .35s var(--ease); }
+@keyframes bump { 40% { transform: rotate(3deg) scale(1.12); } }
+
+/* idle hint on the top sample card */
+.dcard.nudge { animation: nudge 1.1s ease-in-out; }
+@keyframes nudge { 20% { transform: translateX(-26px) rotate(-3deg); } 45% { transform: translateX(18px) rotate(2deg); } 70% { transform: translateX(-6px); } }
+
+/* what usually eats space, scrolling */
+.eats { background: var(--red); color: #fff; overflow: hidden; border-block: 3px solid var(--ink); transform: rotate(-1.2deg); margin: -18px -10px 0; position: relative; z-index: 2; }
+.eats-track { display: flex; width: max-content; gap: 28px; padding: 14px 0; animation: eats 38s linear infinite; }
+.eats span { font: 900 clamp(26px, 3vw, 40px)/1 var(--display); text-transform: uppercase; white-space: nowrap; }
+.eats i { font: 900 clamp(22px, 2.4vw, 32px)/1 var(--display); font-style: normal; color: var(--ink); }
+@keyframes eats { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .eats-track, .dcard.nudge, .score .pop, .score.bump { animation: none !important; } }
+@media (max-width: 680px) { .score { right: 0; } .score b { font-size: 28px; } }
+
+/* dark top bar to match the game board hero */
+.bar { background: var(--ink); color: #fff; }
+.bar .btn-ink { background: var(--bone); color: var(--ink); }
+.bar .btn-ink:hover { background: #fff; }
