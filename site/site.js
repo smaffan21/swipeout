@@ -3,9 +3,9 @@ const WIN = '<svg class="win" viewBox="0 0 16 16" aria-hidden="true"><path d="M0
 const DOWNLOAD = "https://github.com/smaffan21/swipeout/releases/latest/download/Swipeout.exe";
 
 const SAMPLE = [
-  { name: "Beach trip 2024", size: 6.8 * GB, kind: "folder", thumbs: ["/assets/family-beach-camping-sue-salisbury-maui-hawaii.webp", "/assets/untitled.webp", "/assets/group-people-sunset-beach.webp"], facts: "Folder · 1,203 files" },
+  { name: "Beach trip 2024", size: 6.8 * GB, kind: "folder", thumbs: ["/assets/palm-beach.webp", "/assets/red-umbrella.webp", "/assets/group-people-sunset-beach.webp"], facts: "Folder · 1,203 files" },
   { name: "Win11_24H2_English_x64.iso", size: 6.2 * GB, kind: "ext", ext: "iso", facts: "Disc image · modified Mar 2025" },
-  { name: "GOPR0042.MP4", size: 3.1 * GB, kind: "image", src: "/assets/family-beach-camping-sue-salisbury-maui-hawaii.webp", badge: "Video · 14:08", facts: "Video · modified Aug 2024" },
+  { name: "GOPR0042.MP4", size: 3.1 * GB, kind: "image", src: "/assets/surf-wave.webp", badge: "Video · 14:08", facts: "Video · modified Aug 2024" },
   { name: "old-game-mods.zip", size: 1.9 * GB, kind: "list", list: [["textures_hd.pak", "1.2 GB"], ["maps/", "431 MB"], ["sounds.pak", "214 MB"], ["readme.txt", "3 KB"]], facts: "Zip · 4 items" },
   { name: "IMG_2041.JPG", size: 6.4 * MB, kind: "image", src: "/assets/a-family-in-a-beach-chalet-10291198964.webp", facts: "Photo · modified Jul 2024" },
   { name: "Tax return 2023.pdf", size: 2.1 * MB, kind: "ext", ext: "pdf", facts: "PDF · modified Apr 2024" },

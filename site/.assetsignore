@@ -1,6 +1,5 @@
 wrangler.jsonc
 .assetsignore
-assets/credits.json
 worker.js
 .dev.vars
 .wrangler

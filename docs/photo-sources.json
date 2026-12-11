@@ -22,50 +22,6 @@
   "saved": "2026-11-08T11:01:46.403Z"
  },
  {
-  "file": "assets/untitled.webp",
-  "media": "image",
-  "ref": "openverse:280639d6-17bc-4c67-b1c2-e9f0bc232840",
-  "title": "Untitled",
-  "creator": null,
-  "creatorUrl": null,
-  "date": null,
-  "license": "CC0",
-  "licenseCode": "cc0",
-  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "creditRequired": false,
-  "page": "https://www.rawpixel.com/image/5946692/free-public-domain-cc0-photo",
-  "via": "rawpixel",
-  "image": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg2OTk4MjItaW1hZ2Uta3d5b3NjODIuanBn.jpg",
-  "width": 1024,
-  "height": 683,
-  "bytes": 391060,
-  "credit": "\"Untitled\", CC0, via rawpixel",
-  "notes": [],
-  "saved": "2026-11-08T11:01:49.163Z"
- },
- {
-  "file": "assets/family-beach-camping-sue-salisbury-maui-hawaii.jpg",
-  "media": "image",
-  "ref": "commons:58096991",
-  "title": "Family Beach Camping, Sue Salisbury Maui Hawaii - panoramio",
-  "creator": "Sue Salisbury Maui H…",
-  "creatorUrl": null,
-  "date": "16 July 2014 (original upload date)",
-  "license": "CC BY 3.0",
-  "licenseCode": "by",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "creditRequired": true,
-  "page": "https://commons.wikimedia.org/wiki/File:Family_Beach_Camping,_Sue_Salisbury_Maui_Hawaii_-_panoramio.jpg",
-  "via": "Wikimedia Commons",
-  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Family_Beach_Camping%2C_Sue_Salisbury_Maui_Hawaii_-_panoramio.jpg/1920px-Family_Beach_Camping%2C_Sue_Salisbury_Maui_Hawaii_-_panoramio.jpg",
-  "width": 1920,
-  "height": 1440,
-  "bytes": 987101,
-  "credit": "\"Family Beach Camping, Sue Salisbury Maui Hawaii - panoramio\" by Sue Salisbury Maui H…, CC BY 3.0, via Wikimedia Commons",
-  "notes": [],
-  "saved": "2026-11-08T11:01:50.516Z"
- },
- {
   "file": "assets/a-family-in-a-beach-chalet-10291198964.jpg",
   "media": "image",
   "ref": "commons:53202233",
@@ -88,5 +44,41 @@
    "Not a formal licence: the archive that published it states it knows of no copyright restrictions."
   ],
   "saved": "2026-11-08T11:01:51.599Z"
+ },
+ {
+  "file": "assets/palm-beach.webp",
+  "title": "Tropical Beach",
+  "license": "CC0",
+  "via": "stocksnap",
+  "image": "https://cdn.stocksnap.io/img-thumbs/960w/4ASM8GQGNN.jpg",
+  "creditRequired": false,
+  "saved": "2026-12-11"
+ },
+ {
+  "file": "assets/red-umbrella.webp",
+  "title": "Beach umbrella ocean swimmers background",
+  "license": "CC0",
+  "via": "rawpixel",
+  "image": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA0L2JzMTUwNy1pbWFnZS5qcGc.jpg",
+  "creditRequired": false,
+  "saved": "2026-12-11"
+ },
+ {
+  "file": "assets/surf-wave.webp",
+  "title": "Big surf wave Laguna Beach",
+  "license": "CC0",
+  "via": "rawpixel",
+  "image": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdXB3azYyMDY2MTUzLXdpa2ltZWRpYS1pbWFnZS1rb3dmdXZxay5qcGc.jpg",
+  "creditRequired": false,
+  "saved": "2026-12-11"
+ },
+ {
+  "file": "assets/palm-sunset.webp",
+  "title": "Tropical Beach",
+  "license": "CC0",
+  "via": "stocksnap",
+  "image": "https://cdn.stocksnap.io/img-thumbs/960w/HWWGZ3RNXT.jpg",
+  "creditRequired": false,
+  "saved": "2026-12-11"
  }
 ]
