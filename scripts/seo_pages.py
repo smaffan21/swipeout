@@ -9,7 +9,7 @@ import datetime, html, json, os
 SITE = "https://swipeout.app"
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 TODAY = datetime.date.today().isoformat()
-SENTENCE = "Swipeout shows what's filling your Windows PC, biggest first, one file at a time with a preview: swipe left to send it to the Recycle Bin, right to keep it."
+SENTENCE = "Swipeout helps you free up storage on your Windows PC: it finds what's taking up space, biggest first, and you swipe left to delete or right to keep. PC deletes go to the Recycle Bin."
 PRICE = "Swiping is free, and so is deleting 1 GB a day with no account. $9.99 once removes the limit."
 DOWNLOAD = "https://github.com/smaffan21/swipeout/releases/latest/download/Swipeout.exe"
 

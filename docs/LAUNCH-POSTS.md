@@ -33,7 +33,7 @@ Suggested week: X and r/coolgithubprojects on day 1, Show HN on day 2, r/SidePro
 One line:
 
 ```
-Swipeout shows what's filling your PC, biggest first, one file at a time. Left sends it to the Recycle Bin, right keeps it.
+Running out of storage? Swipeout finds what's filling your PC and you swipe it clean: left to delete, right to keep.
 ```
 
 Short description (directories, 300 characters):

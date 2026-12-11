@@ -1,6 +1,6 @@
 # Swipeout
 
-> Swipeout shows what's filling your Windows PC, biggest first, one file at a time with a preview: swipe left to send it to the Recycle Bin, right to keep it.
+> Swipeout helps you free up storage on your Windows PC: it finds what's taking up space, biggest first, and you swipe left to delete or right to keep. PC deletes go to the Recycle Bin.
 
 - Price: Swiping is free, and so is deleting 1 GB a day with no account. $9.99 once removes the limit.
 - Platforms: Windows 10 and 11 app; browser version in Chrome and Edge on swipeout.app
