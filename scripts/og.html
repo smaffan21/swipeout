@@ -2,29 +2,47 @@
 <!-- Social preview, 1200x630. Render with: node scripts/og.mjs. Only CC0 photos here: a preview image can't carry a credit. -->
 <html lang="en"><head><meta charset="utf-8">
 <style>
-  @font-face { font-family: "Big Shoulders Display"; src: url("../site/fonts/BigShouldersDisplay-latin.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "BSD"; src: url("../site/fonts/BigShouldersDisplay-latin.woff2") format("woff2"); font-weight: 100 900; }
   @font-face { font-family: "Plex"; src: url("../site/fonts/IBMPlexSansCondensed-600-latin.woff2") format("woff2"); font-weight: 600; }
   * { box-sizing: border-box; margin: 0; }
-  body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: #d42a1c; color: #fff; font-family: "Plex", sans-serif; font-weight: 600; }
-  .d { font-family: "Big Shoulders Display"; font-weight: 900; }
-  .slash { position: absolute; top: -40px; left: 850px; width: 270px; height: 720px; background: #15130f; transform: skewX(-18deg); }
-  .mark { position: absolute; left: 64px; top: 50px; font-size: 60px; line-height: 1; letter-spacing: .01em; }
-  .mark span { color: #15130f; }
-  h1 { position: absolute; left: 62px; top: 164px; font-size: 116px; line-height: .94; text-transform: uppercase; letter-spacing: -.01em; }
-  p { position: absolute; left: 66px; top: 540px; font-size: 34px; line-height: 1; }
-  .card { position: absolute; width: 480px; height: 560px; background: #f7f3eb; border: 4px solid #15130f; color: #15130f; }
-  .back { left: 702px; top: 92px; background: #ece6da; transform: rotate(3deg); }
-  .top { left: 668px; top: 92px; transform: rotate(-7deg); box-shadow: 14px 14px 0 #15130f; }
-  .card img { display: block; width: 100%; height: 350px; object-fit: cover; border-bottom: 4px solid #15130f; }
-  .stamp { position: absolute; left: 26px; top: 26px; transform: rotate(-9deg); font-size: 92px; line-height: 1; padding: 0 20px 4px; background: #f7f3eb; color: #d42a1c; border: 8px solid #d42a1c; }
-  .name { position: absolute; left: 22px; top: 372px; font-size: 25px; }
-  .size { position: absolute; left: 20px; top: 402px; font-size: 112px; line-height: 1; }
+  body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: #15130f; color: #fff; font-family: "Plex", sans-serif; font-weight: 600;
+    background-image: radial-gradient(#2a2620 2px, transparent 2px); background-size: 28px 28px; }
+  .d { font-family: "BSD"; font-weight: 900; line-height: 1; }
+  .mark { position: absolute; left: 48px; top: 38px; font-size: 46px; }
+  .mark span, .red { color: #d42a1c; }
+  .score { position: absolute; right: 48px; top: 30px; background: #ece6da; color: #15130f; border: 4px solid #15130f; box-shadow: 8px 8px 0 #2c6a3a; padding: 8px 18px 10px; font-size: 44px; }
+  .score small { font-size: 26px; margin-right: 8px; }
+  h1 { position: absolute; left: 0; right: 0; top: 124px; text-align: center; font-size: 100px; text-transform: uppercase; letter-spacing: .005em; }
+  h1 em { font-style: normal; color: #5fae6e; }
+  .card { position: absolute; width: 270px; height: 330px; background: #f7f3eb; border: 4px solid #15130f; color: #15130f; }
+  .card img { display: block; width: 100%; height: 190px; object-fit: cover; border-bottom: 4px solid #15130f; }
+  .card .n { position: absolute; left: 14px; top: 204px; font-size: 19px; }
+  .card .s { position: absolute; left: 12px; top: 230px; font-size: 80px; }
+  .stack { left: 495px; top: 258px; width: 210px; height: 190px; background: #ece6da; }
+  .stack.b { transform: rotate(5deg); top: 252px; }
+  .stack .q { position: absolute; inset: 0; display: grid; place-items: center; font-size: 120px; color: #cfc6b5; }
+  .l { left: 128px; top: 268px; transform: rotate(-15deg); box-shadow: 12px 12px 0 #d42a1c; }
+  .r { left: 800px; top: 268px; transform: rotate(13deg); box-shadow: -12px 12px 0 #2c6a3a; }
+  .stamp { position: absolute; top: 18px; font-size: 62px; padding: 0 12px 3px; background: #f7f3eb; border: 7px solid; }
+  .bin { left: 16px; color: #d42a1c; transform: rotate(-10deg); }
+  .keep { right: 16px; color: #2c6a3a; transform: rotate(9deg); }
+  .trail { position: absolute; height: 9px; background: #d42a1c; }
+  .trail.g { background: #2c6a3a; }
+  .key { position: absolute; top: 476px; width: 92px; height: 92px; border: 4px solid #15130f; box-shadow: 0 9px 0 #000; display: grid; place-items: center; font-size: 70px; color: #fff; }
+  .kl { left: 494px; background: #d42a1c; }
+  .kr { left: 614px; background: #2c6a3a; }
+  p { position: absolute; left: 0; right: 0; top: 592px; text-align: center; font-size: 24px; color: #ece6da; }
 </style></head>
 <body>
-  <div class="slash"></div>
   <div class="mark d">SWIPEOUT<span>/</span></div>
-  <h1 class="d">Swipe your<br>full PC<br>clean</h1>
-  <p>Try it free in your browser</p>
-  <div class="card back"></div>
-  <div class="card top"><img src="../site/assets/group-people-sunset-beach.webp" alt=""><div class="stamp d">BIN</div><div class="name">Beach trip 2024</div><div class="size d">6.8 GB</div></div>
+  <div class="score d"><small>FREED</small>38.2 GB</div>
+  <h1 class="d">Swipe your PC <em>clean</em></h1>
+  <div class="trail" style="left:40px;top:330px;width:70px"></div><div class="trail" style="left:20px;top:372px;width:96px"></div><div class="trail" style="left:52px;top:414px;width:56px"></div>
+  <div class="trail g" style="left:1100px;top:330px;width:70px"></div><div class="trail g" style="left:1094px;top:372px;width:96px"></div><div class="trail g" style="left:1100px;top:414px;width:56px"></div>
+  <div class="card stack b"></div>
+  <div class="card stack"><div class="q d">?</div></div>
+  <div class="card l"><img src="../site/assets/group-people-sunset-beach.webp" alt=""><div class="stamp d bin">BIN</div><div class="n">Beach trip 2024</div><div class="s d">6.8 GB</div></div>
+  <div class="card r"><img src="../site/assets/untitled.webp" alt=""><div class="stamp d keep">KEEP</div><div class="n">Wallpapers</div><div class="s d">1.2 GB</div></div>
+  <div class="key d kl">←</div><div class="key d kr">→</div>
+  <p>Biggest files first · free in your browser</p>
 </body></html>
