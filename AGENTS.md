@@ -14,5 +14,6 @@
 - Sample photos in `site/assets/` are public domain (CC0 or no known restrictions), so the site carries no credits. Sources are in `docs/photo-sources.json`. Only add photos that need no credit; images found on Google are usually copyrighted.
 - SEO: `python scripts/seo_pages.py` builds the compare and guide pages, `sitemap.xml` and `llms.txt` from data in that script; rerun it after editing pages, then deploy and run `node scripts/indexnow.mjs`. Facts about other tools must be checkable on their sites. `robots.txt`, the homepage JSON-LD and `404.html` are hand-written.
 - Support email: hello@swipeout.app, forwarded with Cloudflare Email Routing.
+- Launch posts live in `docs/LAUNCH-POSTS.md`. When the site copy changes, update the posts in the same change.
 - Real numbers only on the site and in posts: no invented downloads, users or testimonials.
 - Commits and PRs carry no AI attribution.
