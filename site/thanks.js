@@ -21,6 +21,7 @@ async function fetchKey(tries = 0) {
   }
   if (!res.ok || !data.key) return fail(data.error || "The payment hasn't gone through yet. Reload this page in a minute.");
   await window.swipeoutLicense.save(data.key);
+  window.swipeoutTrack && window.swipeoutTrack(orderId ? "key recovered" : "purchase completed");
   $("thanksTitle").textContent = "Thanks. Here's your key";
   $("thanksLead").textContent = data.email ? `Bought with ${data.email}. One key works in the Windows app and in the browser.` : "One key works in the Windows app and in the browser.";
   $("keyText").textContent = data.key;
@@ -29,6 +30,7 @@ async function fetchKey(tries = 0) {
 }
 
 function fail(msg) {
+  window.swipeoutTrack && window.swipeoutTrack("key page error", { recovery: !!orderId });
   $("thanksTitle").textContent = "No key yet";
   $("thanksLead").textContent = msg;
 }

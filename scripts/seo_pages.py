@@ -155,6 +155,7 @@ def page_html(p):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/site.css">
+<script src="/analytics.js" defer></script>
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body>
@@ -185,7 +186,7 @@ def index_html(kind, title, desc):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} | Swipeout</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{SITE}/{kind}/">
-<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/site.css"></head>
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/site.css"><script src="/analytics.js" defer></script></head>
 <body><header class="bar"><a class="wordmark" href="/" aria-label="Swipeout home">SWIPEOUT<span>/</span></a><a class="btn btn-ink btn-small" href="/">Try it free</a></header>
 <main><section class="thanks seo"><h1>{esc(title)}</h1><p class="lead">{esc(desc)}</p><ul class="seo-related">{items}</ul></section></main></body></html>
 """

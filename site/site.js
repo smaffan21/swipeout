@@ -170,6 +170,7 @@ setInterval(() => {
 
 function decide(dir) {
   touched = true;
+  if (!busy && !deleting && index < items.length) window.swipeoutTrack && window.swipeoutTrack(own ? "own item swiped" : "sample swiped", { dir, mode: own ? mode : "sample", n: index + 1 });
   if (busy || deleting || index >= items.length) return;
   busy = true;
   const top = deck.querySelector(".dcard.top");
@@ -330,20 +331,23 @@ function deal(next) {
 const modeBox = $("deckModes");
 modeBox.addEventListener("click", (e) => {
   const b = e.target.closest("button");
-  if (b && !busy && !scan && b.dataset.mode !== mode) deal(b.dataset.mode);
+  if (b && !busy && !scan && b.dataset.mode !== mode) { deal(b.dataset.mode); window.swipeoutTrack && window.swipeoutTrack("mode switched", { mode }); }
 });
 
 async function pickFolder() {
   if (scan || deleting) return;
   let handle;
+  window.swipeoutTrack && window.swipeoutTrack("folder picker opened");
   try { handle = await window.showDirectoryPicker({ mode: "read" }); }
   catch (e) {
+    window.swipeoutTrack && window.swipeoutTrack(e.name === "AbortError" ? "folder picker cancelled" : "folder blocked");
     if (e.name !== "AbortError") tryNote.textContent = "The browser won't open that folder. Chrome blocks Downloads, Desktop and Documents themselves, and all of AppData; pick a folder inside them, or Videos, Pictures or another drive.";
     return;
   }
   items.forEach(dropUrl);
   start([], true);
   root = handle;
+  const t0 = performance.now();
   const st = (scan = { files: 0, bytes: 0, skipped: 0, current: handle.name, stop: false });
   tryBtn.disabled = true;
   pathEl.textContent = handle.name;
@@ -361,6 +365,7 @@ async function pickFolder() {
     + (st.capped ? ` (stopped at ${MAX_FILES.toLocaleString()})` : st.stopped ? " (stopped early)" : "")
     + (st.skipped ? `. ${st.skipped.toLocaleString()} couldn't be read` : "");
   tryNote.textContent = "Bin what you don't need, then press Delete. Deletes from a browser are permanent: there's no Recycle Bin here.";
+  window.swipeoutTrack && window.swipeoutTrack("folder scanned", { files: swipeoutBuckets.files(st.files), mb: swipeoutBuckets.mb(st.bytes), seconds: Math.round((performance.now() - t0) / 1000), stopped: !!st.stopped, capped: !!st.capped, has_folders: found.folders.length > 0 });
   deal("files");
 }
 
@@ -393,11 +398,14 @@ async function commit() {
   const total = pickedBytes();
   if (!(await licensed()) && webFreed() + total > FREE) return openPaywall(total);
   const n = picks.length;
+  const lic = await licensed();
+  window.swipeoutTrack && window.swipeoutTrack("delete started", { items: n, mb: swipeoutBuckets.mb(total), licensed: lic });
   if (!confirm(`Permanently delete ${n} ${n === 1 ? "item" : "items"} (${fmt(total)}) from ${root.name}?
 
-Browsers can't use the Recycle Bin, so this can't be undone.`)) return;
+Browsers can't use the Recycle Bin, so this can't be undone.`)) { window.swipeoutTrack && window.swipeoutTrack("delete cancelled"); return; }
   if ((await root.requestPermission({ mode: "readwrite" })) !== "granted") {
     tryNote.textContent = "Nothing was deleted: the browser wasn't given permission to change that folder.";
+    window.swipeoutTrack && window.swipeoutTrack("delete permission denied");
     return;
   }
   deleting = true;
@@ -421,12 +429,14 @@ Browsers can't use the Recycle Bin, so this can't be undone.`)) return;
   commitBtn.disabled = $("clearPicks").disabled = tryBtn.disabled = false;
   showCommit();
   deal(mode);
+  window.swipeoutTrack && window.swipeoutTrack("delete done", { deleted: gone, failed: failed.length, mb: swipeoutBuckets.mb(bytes) });
   tryNote.textContent = `Deleted ${gone} ${gone === 1 ? "item" : "items"}, ${fmt(bytes)} freed.` + (failed.length ? ` ${failed.length} couldn't be deleted (open in another program, or protected).` : "");
 }
 commitBtn.addEventListener("click", commit);
 
 const pay = $("paywall"), payKey = $("payKey"), payErr = $("payErr");
 function openPaywall(total) {
+  window.swipeoutTrack && window.swipeoutTrack("paywall shown", { where: "web", mb: swipeoutBuckets.mb(total) });
   const used = webFreed();
   $("payKicker").textContent = used >= FREE ? "Today's free 1 GB is used up" : "Over today's free 1 GB";
   $("payTitle").textContent = `Free ${fmt(total)} for $9.99`;
@@ -438,6 +448,7 @@ $("payClose").addEventListener("click", () => pay.close());
 $("payKeyForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const data = await window.swipeoutLicense.save(payKey.value);
+  window.swipeoutTrack && window.swipeoutTrack("key entered", { where: "web", ok: !!data });
   if (!data) { payErr.textContent = "That key isn't valid. Paste the whole line, starting with SWIPEOUT-."; return; }
   payKey.value = "";
   pay.close();
