@@ -1,6 +1,10 @@
-// Cookieless website analytics (PostHog EU, project swipeout.app). Nothing is stored in the browser,
-// no person profiles, no autocapture or recordings. Events carry only counts, rounded sizes and which
-// button was used: never file names, paths or contents. The Windows app sends nothing.
+// Website analytics (PostHog EU, project swipeout.app) with a cookie banner.
+// - No answer yet, or "No thanks": cookieless counting. Nothing stored in the browser except the choice.
+// - "Accept": a first-party cookie so return visits count as the same person, plus autocapture,
+//   heatmaps, web vitals and session recordings.
+// The swipe deck, paywall and anything marked .ph-no-capture are never captured or recorded, so file
+// names, folder names and previews stay out. Events carry counts and rounded sizes only. The Windows
+// app sends nothing.
 (() => {
   const TOKEN = "phc_srjrECnPwHpTNMuTyBJHwXQcmpjjGcGV8XzzssLJotih";
   const queue = [];
@@ -23,7 +27,32 @@
   document.addEventListener("click", (e) => {
     const el = e.target.closest("[data-cta]");
     if (el) window.swipeoutTrack("cta clicked", { cta: el.dataset.cta, path: location.pathname });
+    if (e.target.closest("[data-cookie-settings]")) { e.preventDefault(); banner(true); }
   }, true);
+
+  // Keep personal content out of autocapture and recordings.
+  const shield = () => document.querySelectorAll("#deckApp, #paywall, [data-ui]").forEach((el) => el.classList.add("ph-no-capture"));
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", shield); else shield();
+
+  function banner(force) {
+    if (!ph || document.getElementById("cookieBar")) return;
+    if (!force && ph.get_explicit_consent_status() !== "pending") return;
+    const bar = document.createElement("div");
+    bar.id = "cookieBar";
+    bar.className = "cookie-bar";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Cookies");
+    bar.innerHTML = '<p>Can we use a cookie to see how people use this site? We never see your files or folder names.</p>'
+      + '<div class="cookie-btns"><button type="button" class="btn btn-small" data-c="yes">Accept</button>'
+      + '<button type="button" class="link-btn" data-c="no">No thanks</button></div>';
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-c]");
+      if (!b) return;
+      if (b.dataset.c === "yes") ph.opt_in_capturing(); else ph.opt_out_capturing();
+      bar.remove();
+    });
+    document.body.append(bar);
+  }
 
   if (local) return;
   const s = document.createElement("script");
@@ -32,24 +61,24 @@
   s.onload = () => {
     window.posthog.init(TOKEN, {
       api_host: "https://eu.i.posthog.com",
-      cookieless_mode: "always",
-      persistence: "memory",
-      person_profiles: "never",
-      autocapture: false,
+      cookieless_mode: "on_reject",
+      opt_out_capturing_by_default: true, // count visitors who haven't answered, without cookies
+      persistence: "localStorage+cookie",
+      person_profiles: "identified_only",
+      autocapture: true,
       capture_pageview: true,
       capture_pageleave: true,
-      capture_dead_clicks: false,
-      capture_heatmaps: false,
-      capture_exceptions: false,
-      capture_performance: false,
-      disable_session_recording: true,
+      capture_dead_clicks: true,
+      capture_heatmaps: true,
+      capture_exceptions: true,
+      capture_performance: true,
+      session_recording: { maskAllInputs: true, blockClass: "ph-no-capture" },
       disable_surveys: true,
-      advanced_disable_flags: true,
-      request_batching: false,
       loaded: (p) => {
         p.register({ site: "website" });
         ph = p;
         queue.splice(0).forEach(([ev, pr]) => p.capture(ev, pr));
+        banner(false);
       },
     });
   };

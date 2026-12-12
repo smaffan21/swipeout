@@ -441,3 +441,18 @@ article.seo { padding-inline: var(--margin); max-width: 920px; }
 .bar { background: var(--ink); color: #fff; }
 .bar .btn-ink { background: var(--bone); color: var(--ink); }
 .bar .btn-ink:hover { background: #fff; }
+
+/* ---------- cookie banner ---------- */
+.cookie-bar {
+  position: fixed; left: 16px; bottom: 16px; z-index: 60; max-width: 420px;
+  background: var(--ink); color: #fff; padding: 18px 20px;
+  display: flex; flex-direction: column; gap: 14px;
+  animation: cookie-in .28s var(--ease) both;
+}
+.cookie-bar p { margin: 0; font-size: 15px; line-height: 1.5; }
+.cookie-btns { display: flex; align-items: center; gap: 18px; }
+.cookie-bar .link-btn { color: #fff; font-size: 15px; }
+.cookie-bar .link-btn:hover { color: var(--bone); }
+@keyframes cookie-in { from { opacity: 0; transform: translateY(12px); } }
+@media (max-width: 520px) { .cookie-bar { left: 8px; right: 8px; bottom: 8px; max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .cookie-bar { animation: none; } }

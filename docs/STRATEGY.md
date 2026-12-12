@@ -167,3 +167,7 @@ Update, 6 December 2026: the free allowance is **1 GB a day per device**, no acc
 Update, 11 December 2026: SEO on swipeout.app copied from Notch and Socia, kept small: four comparison pages (WizTree, WinDirStat, TreeSize, CCleaner alternatives), three guides (free up disk space on Windows 11, find large files, clean an Android phone from a PC), SoftwareApplication, FAQ, HowTo and breadcrumb structured data, sitemap, robots.txt with the AI content signal, llms.txt, a 404 page and IndexNow. Search Console and Bing Webmaster verification still need the owner. Launch posts for the paid version are in [LAUNCH-POSTS.md](LAUNCH-POSTS.md).
 
 Update, 11 December 2026: site copy now leads with the outcome (free up storage) instead of the mechanism (folder sizes, biggest first), following the best sellers: CleanMyMac and Avast promise a cleaner, faster PC and free space, Swipewipe sells the swipe as fun ("Right to keep. Left to let go.") and reassures ("Nothing is deleted until you confirm"). Headline: "Swipe your PC clean". "Biggest first" is explained as why a few swipes free real space.
+
+## Update, 13 December 2026: cookies with consent
+
+Website analytics move from cookieless-only to a cookie banner. Visitors who accept get a first-party cookie, so return visits, autocapture, heatmaps and session recordings work; visitors who decline or ignore the banner are still counted without cookies. The swipe deck and paywall are never captured or recorded, so file and folder names stay out. The Windows app still sends nothing.
