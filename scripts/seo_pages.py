@@ -72,6 +72,19 @@ PAGES = [
     choose_us="you want to find and remove the big files you forgot about",
     choose_them="you want automatic cache and temp cleaning",
     faq=[("Is Swipeout a registry cleaner?", "No. It only shows files and folders and moves the ones you choose to the Recycle Bin.")]),
+  dict(kind="compare", logo="swipesort", slug="swipesort-alternative",
+    answer="Both let you swipe through files with a preview and send deletes to the Recycle Bin. SwipeSort goes through a folder you open. Swipeout weighs every subfolder first and puts the biggest files at the front, and it also runs in the browser and cleans Android phones.",
+    rows=[("Swipe left to delete, right to keep","Y","Y"),("Preview each file first","Y","Y"),("Deletes go to the Recycle Bin","Y","Y"),("Weighs folders and shows the biggest files first","Y","Not listed"),("Try it in the browser, no install","Y","N"),("Android phones over USB","Y","Not listed"),("Skip a file and decide at the end","N","Y"),("Microsoft Store listing","N","Y"),("Price","Free to 1 GB a day, $9.99 once","See its Store page")],
+    competitor="SwipeSort",
+    title="SwipeSort alternative that starts with your biggest files",
+    meta="SwipeSort Alternative: Swipeout, Swipe to Clean Your PC (2026)",
+    desc="SwipeSort and Swipeout both let you swipe files to the Recycle Bin. Swipeout weighs every folder and shows the biggest files first, in the browser or as a Windows app.",
+    intro="SwipeSort is a Microsoft Store app that shows a folder's files one at a time with a large preview: swipe right to keep, left to delete, up to skip. Swipeout uses the same gesture but is built around freeing up space, so it weighs everything first and starts with what's biggest.",
+    them=["Swipe right to keep, left to delete, up to skip, with a summary at the end", "Large previews of photos, videos, audio, PDFs and text", "Installs from the Microsoft Store; works offline with no account"],
+    us=["Weighs every subfolder and lines up files biggest first, so the first swipes free the most space", "Swipe through whole folders too", "Browser version on swipeout.app, nothing to install", "Cleans Android phones over USB, hidden thumbnail folders included"],
+    choose_us="your goal is getting space back fast, or you want to try it in the browser first",
+    choose_them="you want to tidy one folder at a time and prefer installing from the Microsoft Store",
+    faq=[("Is there a Tinder-style file cleaner for Windows?", "Yes. Swipeout and SwipeSort both show files one at a time: swipe left to delete, right to keep. Swipeout puts the biggest files first and also runs in the browser.")]),
   dict(kind="learn", slug="free-up-disk-space-windows-11",
     answer="Empty the Recycle Bin, run Storage Sense, then remove the biggest files you don't need. Most of the space is usually in a handful of large files.",
     title="How to free up disk space on Windows 11",
@@ -101,6 +114,28 @@ PAGES = [
     steps=[("Connect over USB and choose File Transfer", "Unlock the phone, plug it in and pick File Transfer (MTP) in the USB notification."),
            ("Look for hidden folders", "Explorer hides folders that start with a dot. DCIM\\.thumbnails can hold gigabytes of thumbnails your gallery recreates when needed."),
            ("Go through the biggest files", "The Swipeout Windows app lists the phone's files biggest first, hidden folders included, with previews. Phone deletes are permanent, so it gives you 4 seconds to undo each one.")]),
+  dict(kind="learn", slug="swipe-to-delete-files-windows",
+    answer="Open swipeout.app in Chrome or Edge, pick a folder, and swipe: left deletes, right keeps. For the whole C: drive, with deletes going to the Recycle Bin, use the free Windows app.",
+    title="How to swipe through files on your PC, Tinder-style",
+    meta="Tinder for Files: Swipe to Delete Files on Windows (2026)",
+    desc="Clean up a Windows PC the way photo cleaner apps clean a phone: one file at a time, swipe left to delete and right to keep, biggest files first.",
+    intro="Swipe cleaner apps made phone camera rolls easy to clear: one photo at a time, left to delete, right to keep. The same works on a PC, and it's faster when the biggest files come first.",
+    steps=[("Open swipeout.app in Chrome or Edge", "Nothing to install. Click Try it on a folder of yours. Firefox and Safari can't open local folders yet."),
+           ("Pick a folder", "Swipeout weighs every subfolder and lines up the files biggest first, with a preview of images, video, audio, PDFs and text. Nothing leaves your PC."),
+           ("Swipe or use the arrow keys", "Left marks a file to delete, right keeps it. Switch to Folders to judge whole folders at once."),
+           ("Press Delete when you're done", "Nothing is removed until you confirm. Browsers can't use the Recycle Bin, so these deletes are permanent; the first 1 GB each day is free."),
+           ("Use the Windows app for the whole drive", "The app scans all of C:, sends deletes to the Recycle Bin with a 4-second undo, locks system folders and cleans Android phones over USB.")]),
+  dict(kind="learn", slug="clean-up-photos-on-pc",
+    answer="Point a swipe cleaner at your Pictures folder: big videos and duplicates show up first, and you decide each one with a preview instead of reading file names.",
+    title="How to clean up photos and videos on your PC fast",
+    meta="Clean Up Photos and Videos on a Windows PC, Fast (2026)",
+    desc="Years of phone imports pile up in Pictures and Videos. Here's how to find the biggest ones and decide on each with a preview, in minutes.",
+    intro="Photo folders on a PC grow from every phone import and WhatsApp backup. Videos take most of the space, so start with them.",
+    steps=[("Start with Videos and Pictures", "Phone videos run to hundreds of megabytes each. Screen recordings and old imports are the usual suspects."),
+           ("Sort biggest first", "Explorer sorts files by size but won't add up folders. Swipeout weighs every subfolder and shows the biggest files first."),
+           ("Decide with a preview, not a file name", "IMG_4821.jpg tells you nothing. Swipeout shows each photo or plays each video, and you swipe left to delete or right to keep."),
+           ("Check your phone too", "Plug in an Android phone and the Swipeout app finds big videos and the hidden DCIM\\.thumbnails cache. Phone deletes are permanent, so you get 4 seconds to undo."),
+           ("Empty the Recycle Bin", "Space only comes back once the bin is emptied. Swipeout reminds you when you're done.")]),
 ]
 
 def esc(s): return html.escape(s, quote=True)
@@ -198,8 +233,8 @@ def main():
         d = os.path.join(ROOT, p["kind"], p["slug"]); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(page_html(p).replace("OGIMAGE", og))
         urls.append(f"{SITE}/{p['kind']}/{p['slug']}/")
-    for kind, t, ds in [("compare", "Swipeout compared", "How Swipeout compares with WizTree, WinDirStat, TreeSize and CCleaner."),
-                        ("learn", "Guides", "Short guides to getting disk space back on Windows and Android.")]:
+    for kind, t, ds in [("compare", "Swipeout compared", "How Swipeout compares with WizTree, WinDirStat, TreeSize, CCleaner and SwipeSort."),
+                        ("learn", "Guides", "Short guides to getting disk space back on Windows and Android, and swiping through files Tinder-style.")]:
         open(os.path.join(ROOT, kind, "index.html"), "w", encoding="utf-8", newline="\n").write(index_html(kind, t, ds))
         urls.append(f"{SITE}/{kind}/")
     sm = "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls)
