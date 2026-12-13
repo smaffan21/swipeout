@@ -42,7 +42,7 @@
     bar.className = "cookie-bar";
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", "Cookies");
-    bar.innerHTML = '<p>Can we use a cookie to see how people use this site? We never see your files or folder names.</p>'
+    bar.innerHTML = '<p>We use cookies to improve your experience and understand how the site is used.</p>'
       + '<div class="cookie-btns"><button type="button" class="btn btn-small" data-c="yes">Accept</button>'
       + '<button type="button" class="link-btn" data-c="no">No thanks</button></div>';
     bar.addEventListener("click", (e) => {
